@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar ponto — Ponto Miro</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/ponto.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+
+                <a href="dashboard.html" class="sidebar-brand">
+
+                    <div class="sidebar-logo">
+                        P
+                    </div>
+
+                    <div class="sidebar-brand-text">
+                        <strong>Ponto Miro</strong>
+                        <span>NÚCLEO</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <nav class="sidebar-navigation">
+
+                <div class="navigation-section">
+
+                    <span class="navigation-title">
+                        PRINCIPAL
+                    </span>
+
+                    <a href="dashboard.html" class="navigation-link">
+                        <span class="navigation-icon">⌂</span>
+                        Dashboard
+                    </a>
+
+                    <a href="ponto.html" class="navigation-link active">
+                        <span class="navigation-icon">◷</span>
+                        Registrar ponto
+                    </a>
+
+                    <a href="historico.html" class="navigation-link">
+                        <span class="navigation-icon">≡</span>
+                        Histórico
+                    </a>
+
+                </div>
+
+
+                <div class="navigation-section">
+
+                    <span class="navigation-title">
+                        ACOMPANHAMENTO
+                    </span>
+
+                    <a href="atividades.html" class="navigation-link">
+                        <span class="navigation-icon">◇</span>
+                        Atividades
+                    </a>
+
+                    <a href="justificativas.html" class="navigation-link">
+                        <span class="navigation-icon">!</span>
+                        Justificativas
+                    </a>
+
+                </div>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+
+                <a href="perfil.html" class="navigation-link">
+                    <span class="navigation-icon">⚙</span>
+                    Meu perfil
+                </a>
+
+                <a href="../index.html" class="navigation-link">
+                    <span class="navigation-icon">↪</span>
+                    Sair
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO -->
+        <main class="main-content">
+
+            <header class="main-header">
+
+                <div class="header-left">
+
+                    <button class="mobile-menu-button" type="button">
+                        ☰
+                    </button>
+
+                    <div>
+
+                        <span class="header-context">
+                            REGISTRO DE JORNADA
+                        </span>
+
+                        <h1>
+                            Registrar ponto
+                        </h1>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-right">
+
+                    <span class="header-date"
+                          id="header-date">
+                        24 de setembro de 2026
+                    </span>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar">
+                            GS
+                        </div>
+
+                        <div class="user-info">
+
+                            <strong>
+                                Guilherme Silva
+                            </strong>
+
+                            <span>
+                                Estagiário
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <div class="point-content">
+
+                <!-- INTRO -->
+                <div class="point-intro">
+
+                    <span class="page-eyebrow">
+                        <span id="current-date">
+                            QUINTA-FEIRA, 24 DE SETEMBRO
+                        </span>
+                    </span>
+
+                    <h2>
+                        Sua jornada de hoje
+                    </h2>
+
+                    <p>
+                        Registre cada etapa da sua jornada de trabalho.
+                    </p>
+
+                </div>
+
+
+                <!-- RELÓGIO -->
+                <section class="point-clock-card">
+
+                    <span>
+                        HORÁRIO ATUAL
+                    </span>
+
+                    <strong id="current-time">
+                        12:37:00
+                    </strong>
+
+                    <small>
+                        Horário local do dispositivo
+                    </small>
+
+                </section>
+
+
+                <!-- FLUXO -->
+                <section class="point-flow">
+
+                    <div class="point-step completed"
+                         id="step-entry">
+
+                        <div class="point-step-marker">
+                            ✓
+                        </div>
+
+                        <div class="point-step-content">
+
+                            <span>
+                                Entrada
+                            </span>
+
+                            <strong id="entry-time">
+                                --
+                            </strong>
+
+                            <small id="entry-status">
+                                Aguardando registro
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="point-step"
+                         id="step-break-start">
+
+                        <div class="point-step-marker">
+                            2
+                        </div>
+
+                        <div class="point-step-content">
+
+                            <span>
+                                Início do intervalo
+                            </span>
+
+                            <strong id="break-start-time">
+                                --
+                            </strong>
+
+                            <small id="break-start-status">
+                                Aguardando
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="point-step"
+                         id="step-break-end">
+
+                        <div class="point-step-marker">
+                            3
+                        </div>
+
+                        <div class="point-step-content">
+
+                            <span>
+                                Retorno
+                            </span>
+
+                            <strong id="break-end-time">
+                                --
+                            </strong>
+
+                            <small id="break-end-status">
+                                Aguardando
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="point-step"
+                         id="step-exit">
+
+                        <div class="point-step-marker">
+                            4
+                        </div>
+
+                        <div class="point-step-content">
+
+                            <span>
+                                Saída
+                            </span>
+
+                            <strong id="exit-time">
+                                --
+                            </strong>
+
+                            <small id="exit-status">
+                                Aguardando
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AÇÃO -->
+                <section class="point-action-card"
+                         id="point-action-card">
+
+                    <div>
+
+                        <span id="action-label">
+                            REGISTRO DE JORNADA
+                        </span>
+
+                        <h3 id="action-title">
+                            Registrar entrada
+                        </h3>
+
+                        <p id="action-description">
+                            Inicie sua jornada registrando o horário de entrada.
+                        </p>
+
+                    </div>
+
+                    <button class="btn btn-primary"
+                            id="point-action-button"
+                            type="button">
+
+                        Registrar entrada
+
+                    </button>
+
+                </section>
+
+
+                <!-- RESUMO -->
+                <section class="point-summary">
+
+                    <div class="point-summary-item">
+
+                        <span>
+                            Entrada
+                        </span>
+
+                        <strong id="summary-entry">
+                            --
+                        </strong>
+
+                    </div>
+
+                    <div class="point-summary-item">
+
+                        <span>
+                            Início do intervalo
+                        </span>
+
+                        <strong id="summary-break-start">
+                            --
+                        </strong>
+
+                    </div>
+
+                    <div class="point-summary-item">
+
+                        <span>
+                            Retorno
+                        </span>
+
+                        <strong id="summary-break-end">
+                            --
+                        </strong>
+
+                    </div>
+
+                    <div class="point-summary-item">
+
+                        <span>
+                            Saída
+                        </span>
+
+                        <strong id="summary-exit">
+                            --
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AVISO -->
+                <div class="point-notice">
+
+                    <span>
+                        !
+                    </span>
+
+                    <p>
+                        Confira o horário apresentado antes de registrar cada
+                        etapa da jornada. Os registros devem corresponder ao
+                        horário efetivamente realizado.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="../js/ponto.js"></script>
+
+</body>
+
+</html>

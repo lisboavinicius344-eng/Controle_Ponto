@@ -1,0 +1,590 @@
+/* ==========================================
+   PONTO MIRO — ATIVIDADES
+========================================== */
+
+.activities-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+
+/* ==========================================
+   INTRO
+========================================== */
+
+.activities-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 24px;
+}
+
+.activities-eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+}
+
+.activities-intro h2 {
+    margin: 0 0 6px;
+
+    color: var(--color-dark);
+
+    font-size: 28px;
+}
+
+.activities-intro p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 15px;
+}
+
+.activities-new-button {
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   RESUMO
+========================================== */
+
+.activities-summary {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.activities-summary-card {
+    padding: 20px;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.activities-summary-card span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+}
+
+.activities-summary-card strong {
+    display: block;
+
+    color: var(--color-dark);
+
+    font-size: 26px;
+}
+
+.activities-summary-card small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   FORMULÁRIO
+========================================== */
+
+.activity-form-card {
+    padding: 26px;
+
+    margin-bottom: 20px;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.activity-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-bottom: 20px;
+
+    margin-bottom: 22px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.activity-form-header h3 {
+    margin: 5px 0 0;
+
+    font-size: 18px;
+}
+
+.activity-form-status {
+    padding: 5px 9px;
+
+    background: rgba(232, 237, 240, 0.7);
+
+    border-radius: 20px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.activity-form-row {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 16px;
+}
+
+.activity-form .form-group {
+    margin-bottom: 18px;
+}
+
+.activity-form textarea {
+    width: 100%;
+
+    min-height: 100px;
+
+    padding: 12px 14px;
+
+    resize: vertical;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-sm);
+
+    color: var(--color-text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+}
+
+.activity-form textarea:focus {
+    border-color: var(--color-primary);
+
+    box-shadow: 0 0 0 3px rgba(80, 227, 194, 0.12);
+}
+
+.activity-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding-top: 4px;
+}
+
+.activity-form-footer span {
+    max-width: 550px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   LISTA
+========================================== */
+
+.activities-list-card {
+    margin-bottom: 20px;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+
+    overflow: hidden;
+}
+
+.activities-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.activities-list-header h3 {
+    margin: 5px 0 0;
+
+    font-size: 18px;
+}
+
+.activities-filter-button {
+    padding: 8px 12px;
+
+    background: var(--color-white);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-sm);
+
+    color: var(--color-dark);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.activities-filter-button:hover {
+    border-color: var(--color-primary);
+}
+
+
+/* ==========================================
+   ITEM
+========================================== */
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 20px 24px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    transition: background var(--transition-fast);
+}
+
+.activity-item:hover {
+    background: #FAFCFC;
+}
+
+.activity-date {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: var(--color-dark);
+
+    border-radius: var(--radius-sm);
+
+    color: var(--color-white);
+}
+
+.activity-date strong {
+    font-size: 16px;
+
+    line-height: 1;
+}
+
+.activity-date span {
+    margin-top: 3px;
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.activity-info {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.activity-title-row {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.activity-title-row h4 {
+    margin: 0;
+
+    color: var(--color-dark);
+
+    font-size: 14px;
+}
+
+.activity-info > p {
+    margin: 7px 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.activity-meta {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: var(--color-text-secondary);
+
+    font-size: 10px;
+}
+
+.activity-more-button {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-radius: var(--radius-sm);
+
+    color: var(--color-text-secondary);
+
+    font-size: 18px;
+
+    cursor: pointer;
+}
+
+.activity-more-button:hover {
+    background: var(--color-light);
+
+    color: var(--color-dark);
+}
+
+
+/* ==========================================
+   RODAPÉ DA LISTA
+========================================== */
+
+.activities-list-footer {
+    display: flex;
+    justify-content: center;
+
+    padding: 17px;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.activities-see-more {
+    background: none;
+
+    border: none;
+
+    color: var(--color-dark);
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.activities-see-more:hover {
+    color: #159c80;
+}
+
+
+/* ==========================================
+   AVISO
+========================================== */
+
+.activities-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 15px 18px;
+
+    background: rgba(232, 237, 240, 0.55);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+}
+
+.activities-notice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    background: var(--color-dark);
+
+    color: var(--color-white);
+
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.activities-notice p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .activities-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .activities-content {
+        padding: 24px 18px;
+    }
+
+    .activities-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activities-new-button {
+        width: 100%;
+    }
+
+    .activity-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .activity-form-footer .btn {
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .activities-content {
+        padding: 20px 14px;
+    }
+
+    .activities-summary {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 10px;
+    }
+
+    .activities-summary-card {
+        padding: 16px;
+    }
+
+    .activities-summary-card strong {
+        font-size: 22px;
+    }
+
+    .activity-item {
+        padding: 18px;
+    }
+
+    .activity-title-row {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 6px;
+    }
+
+}
+
+
+@media (max-width: 430px) {
+
+    .activities-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-item {
+        gap: 12px;
+    }
+
+    .activity-date {
+        width: 42px;
+        height: 42px;
+    }
+
+    .activity-meta {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 2px;
+    }
+
+}

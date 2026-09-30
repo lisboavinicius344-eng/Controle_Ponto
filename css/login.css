@@ -1,0 +1,594 @@
+/* =========================================================
+   PONTO MIRO - NÚCLEO
+   LOGIN
+   ========================================================= */
+
+
+/* =========================================================
+   1. ESTRUTURA PRINCIPAL
+   ========================================================= */
+
+.login-page {
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background-color: var(--color-white);
+}
+
+
+/* =========================================================
+   2. ÁREA DA MARCA
+   ========================================================= */
+
+.login-brand {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 100vh;
+
+    padding: 64px;
+
+    overflow: hidden;
+
+    background-color: var(--color-dark);
+
+    color: var(--color-white);
+}
+
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+
+    width: min(520px, 100%);
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   3. LOGO
+   ========================================================= */
+
+.brand-logo {
+    margin-bottom: 110px;
+}
+
+
+.logo-placeholder {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.logo-mark {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+
+    color: var(--color-primary);
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+
+.logo-name {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.logo-name strong {
+    color: var(--color-white);
+
+    font-size: 22px;
+    font-weight: 750;
+
+    letter-spacing: -0.5px;
+}
+
+
+.logo-name span {
+    margin-top: 1px;
+
+    color: var(--color-primary);
+
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+}
+
+
+/* =========================================================
+   4. MENSAGEM DA MARCA
+   ========================================================= */
+
+.brand-tagline {
+    display: block;
+
+    margin-bottom: 20px;
+
+    color: var(--color-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+}
+
+
+.brand-message h1 {
+    max-width: 500px;
+
+    margin-bottom: 22px;
+
+    color: var(--color-white);
+
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 750;
+
+    line-height: 1.08;
+    letter-spacing: -2px;
+}
+
+
+.brand-message p {
+    max-width: 430px;
+
+    color: #AEB9BF;
+
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   5. ELEMENTOS DECORATIVOS
+   ========================================================= */
+
+.brand-decoration {
+    position: absolute;
+
+    right: -50px;
+    bottom: -80px;
+
+    width: 400px;
+    height: 400px;
+
+    opacity: 0.45;
+}
+
+
+.decoration-line {
+    position: absolute;
+
+    height: 2px;
+
+    background-color: var(--color-primary);
+
+    transform-origin: left center;
+}
+
+
+.line-one {
+    width: 240px;
+
+    left: 60px;
+    top: 120px;
+
+    transform: rotate(32deg);
+}
+
+
+.line-two {
+    width: 180px;
+
+    left: 145px;
+    top: 230px;
+
+    transform: rotate(-38deg);
+}
+
+
+.line-three {
+    width: 160px;
+
+    left: 55px;
+    top: 280px;
+
+    transform: rotate(-12deg);
+}
+
+
+.decoration-point {
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 6px rgba(80, 227, 194, 0.08);
+}
+
+
+.point-one {
+    left: 50px;
+    top: 113px;
+}
+
+
+.point-two {
+    left: 288px;
+    top: 248px;
+}
+
+
+.point-three {
+    left: 48px;
+    top: 274px;
+}
+
+
+.point-four {
+    left: 202px;
+    top: 178px;
+}
+
+
+/* =========================================================
+   6. ÁREA DO FORMULÁRIO
+   ========================================================= */
+
+.login-form-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+
+    padding: 48px;
+}
+
+
+.login-form-container {
+    width: min(400px, 100%);
+}
+
+
+/* =========================================================
+   7. MARCA MOBILE
+   ========================================================= */
+
+.mobile-brand {
+    display: none;
+}
+
+
+/* =========================================================
+   8. CABEÇALHO DO LOGIN
+   ========================================================= */
+
+.login-header {
+    margin-bottom: 36px;
+}
+
+
+.login-eyebrow {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #66737C;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.login-header h2 {
+    margin-bottom: 10px;
+
+    color: var(--color-dark);
+
+    font-size: 32px;
+    font-weight: 750;
+
+    letter-spacing: -1px;
+}
+
+
+.login-header p {
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   9. FORMULÁRIO
+   ========================================================= */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+
+.login-form .form-group {
+    max-width: none;
+
+    gap: 8px;
+}
+
+
+.login-form .form-group label {
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   10. SENHA
+   ========================================================= */
+
+.password-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+.password-label a {
+    color: #53616A;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition-fast);
+}
+
+
+.password-label a:hover {
+    color: var(--color-dark);
+}
+
+
+/* =========================================================
+   11. INPUTS
+   ========================================================= */
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    height: 50px;
+
+    background-color: var(--color-white);
+
+    border-color: #D8E0E4;
+
+    border-radius: var(--radius-sm);
+}
+
+
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(80, 227, 194, 0.14);
+}
+
+
+/* =========================================================
+   12. LEMBRAR DE MIM
+   ========================================================= */
+
+.form-options {
+    margin-top: -2px;
+}
+
+
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #68747D;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+.remember-me input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: var(--color-primary);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   13. BOTÃO DE LOGIN
+   ========================================================= */
+
+.login-button {
+    width: 100%;
+    height: 50px;
+
+    margin-top: 2px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 14px;
+}
+
+
+.login-button:focus-visible {
+    outline: 3px solid rgba(80, 227, 194, 0.30);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   14. RODAPÉ
+   ========================================================= */
+
+.login-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 42px;
+
+    color: #9AA5AC;
+
+    font-size: 11px;
+}
+
+
+.footer-separator {
+    color: var(--color-primary);
+}
+
+
+/* =========================================================
+   15. RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .login-page {
+        grid-template-columns: 42% 58%;
+    }
+
+
+    .login-brand {
+        padding: 40px;
+    }
+
+
+    .brand-logo {
+        margin-bottom: 80px;
+    }
+
+
+    .brand-message h1 {
+        font-size: 38px;
+    }
+
+
+    .login-form-area {
+        padding: 36px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .login-page {
+        display: block;
+    }
+
+
+    .login-brand {
+        display: none;
+    }
+
+
+    .login-form-area {
+        min-height: 100vh;
+
+        padding: 40px 24px;
+    }
+
+
+    .login-form-container {
+        width: min(400px, 100%);
+    }
+
+
+    .mobile-brand {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+
+        margin-bottom: 64px;
+    }
+
+
+    .mobile-brand-name {
+        color: var(--color-dark);
+
+        font-size: 22px;
+        font-weight: 800;
+
+        letter-spacing: -0.5px;
+    }
+
+
+    .mobile-brand-subtitle {
+        color: var(--color-primary);
+
+        font-size: 9px;
+        font-weight: 800;
+
+        letter-spacing: 3px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .login-form-area {
+        padding: 32px 20px;
+    }
+
+
+    .mobile-brand {
+        margin-bottom: 48px;
+    }
+
+
+    .login-header h2 {
+        font-size: 28px;
+    }
+
+
+    .login-footer {
+        flex-direction: column;
+        gap: 3px;
+    }
+
+
+    .footer-separator {
+        display: none;
+    }
+
+}
