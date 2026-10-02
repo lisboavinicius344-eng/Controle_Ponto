@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Minha jornada | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_funcionario') }}"
+            class="brand"
+        >
+
+            <div
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+
+                </p>
+
+                <p class="brand-subtitle">
+                    Funcionário
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+
+            </span>
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="button button-danger"
+            >
+                Sair
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Minha rotina
+                </span>
+
+                <h1>
+                    Minha jornada
+                </h1>
+
+                <p>
+                    Consulte os horários cadastrados
+                    para sua jornada.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <a
+                    href="{{ url_for('dashboard_funcionario') }}"
+                    class="button button-ghost"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </header>
+
+
+        {% if jornada %}
+
+
+            <section class="grid-3">
+
+
+                <article class="surface stat-card">
+
+                    <div class="stat-label">
+                        Jornada
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        style="font-size:24px"
+                    >
+                        {{ jornada.nome }}
+                    </div>
+
+                </article>
+
+
+                <article class="surface stat-card">
+
+                    <div class="stat-label">
+                        Carga diária
+                    </div>
+
+                    <div class="stat-value stat-accent-cyan">
+
+                        {{ jornada.carga_formatada }}
+
+                    </div>
+
+                </article>
+
+
+                <article class="surface stat-card">
+
+                    <div class="stat-label">
+                        Início da jornada
+                    </div>
+
+                    <div class="stat-value">
+
+                        {{ jornada.data_inicio.strftime('%d/%m/%Y') }}
+
+                    </div>
+
+                </article>
+
+
+            </section>
+
+
+            <section
+                class="surface"
+                style="margin-top:18px"
+            >
+
+                <div class="card-content">
+
+
+                    <div class="kicker-row">
+
+                        <span class="kicker">
+                            Programação semanal
+                        </span>
+
+                        <span class="badge badge-yellow">
+                            {{ jornada.dias|length }}
+                            dia(s)
+                        </span>
+
+                    </div>
+
+
+                    <h2 class="card-title">
+                        Horários da semana
+                    </h2>
+
+
+                    {% if jornada.dias %}
+
+
+                        <div class="data-table-wrap">
+
+                            <table class="data-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Dia
+                                        </th>
+
+                                        <th>
+                                            Entrada
+                                        </th>
+
+                                        <th>
+                                            Intervalo
+                                        </th>
+
+                                        <th>
+                                            Retorno
+                                        </th>
+
+                                        <th>
+                                            Saída
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    {% for dia in jornada.dias %}
+
+                                        <tr>
+
+                                            <td>
+
+                                                <strong>
+                                                    {{ dia.nome_dia }}
+                                                </strong>
+
+                                            </td>
+
+
+                                            <td>
+                                                {{ dia.hora_entrada or "-" }}
+                                            </td>
+
+
+                                            <td>
+                                                {{ dia.inicio_intervalo or "-" }}
+                                            </td>
+
+
+                                            <td>
+                                                {{ dia.fim_intervalo or "-" }}
+                                            </td>
+
+
+                                            <td>
+                                                {{ dia.hora_saida or "-" }}
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <div class="empty-state">
+
+                            <strong>
+                                Nenhum dia configurado.
+                            </strong>
+
+                            Esta jornada não possui horários
+                            cadastrados.
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+            </section>
+
+
+        {% else %}
+
+
+            <section class="surface">
+
+                <div class="card-content">
+
+                    <div class="empty-state">
+
+                        <strong>
+                            Nenhuma jornada encontrada.
+                        </strong>
+
+                        Você ainda não possui uma jornada
+                        ativa atribuída à sua conta.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        {% endif %}
+
+
+        <p class="footer-note">
+            IDEIAS • PLAY • FURTHER
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

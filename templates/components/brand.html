@@ -1,0 +1,59 @@
+<a
+    href="{{ url_for(home_endpoint) }}"
+    class="brand"
+    aria-label="Ponto Miro - página inicial"
+>
+
+    <img
+        src="{{ url_for(
+            'static',
+            filename='assets/brand/logo-mark.svg'
+        ) }}"
+        alt="Ponto Miro"
+        class="brand-logo-mark"
+    >
+
+    <span class="brand-name">
+
+        Ponto
+        <span class="accent">
+            Miro
+        </span>
+
+    </span>
+
+</a>
+
+<a
+    href="{{ url_for(home_endpoint) }}"
+    class="brand"
+    aria-label="Ponto Miro"
+>
+
+    <img
+        src="{{ url_for(
+            'static',
+            filename='assets/brand/logo-mark.svg'
+        ) }}"
+        alt="Ponto Miro"
+        class="brand-logo-mark"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+    >
+
+    <span
+        class="brand-mark-fallback"
+        aria-hidden="true"
+    >
+        PM
+    </span>
+
+    <span class="brand-name">
+
+        Ponto
+        <span class="accent">
+            Miro
+        </span>
+
+    </span>
+
+</a>

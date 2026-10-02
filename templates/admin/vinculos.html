@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Vínculos | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_admin') }}"
+            class="brand"
+        >
+
+            <div class="brand-mark">
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+                </p>
+
+                <p class="brand-subtitle">
+                    Administração
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+            </span>
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="button button-danger"
+            >
+                Sair
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Administração
+                </span>
+
+                <h1>
+                    Vínculos
+                </h1>
+
+                <p>
+                    Defina quais funcionários pertencem a cada responsável.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <a
+                    href="{{ url_for('dashboard_admin') }}"
+                    class="button button-ghost"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </header>
+
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+            {% if mensagens %}
+
+                <div class="flash-stack">
+
+                    {% for category, message in mensagens %}
+
+                        <div class="flash flash-{{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- NOVO VÍNCULO -->
+
+        <section class="surface">
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Associação
+                    </span>
+
+                    <span class="badge badge-cyan">
+                        Novo vínculo
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Vincular funcionário a responsável
+                </h2>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('criar_vinculo_admin') }}"
+                    style="margin-top:20px"
+                >
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="responsavel_id">
+                                Responsável
+                            </label>
+
+                            <select
+                                id="responsavel_id"
+                                name="responsavel_id"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Selecione o responsável
+                                </option>
+
+
+                                {% for responsavel in responsaveis %}
+
+                                    <option
+                                        value="{{ responsavel.id }}"
+                                    >
+                                        {{ responsavel.nome }}
+                                        — {{ responsavel.email }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="funcionario_id">
+                                Funcionário
+                            </label>
+
+                            <select
+                                id="funcionario_id"
+                                name="funcionario_id"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Selecione o funcionário
+                                </option>
+
+
+                                {% for funcionario in funcionarios %}
+
+                                    <option
+                                        value="{{ funcionario.id }}"
+                                    >
+                                        {{ funcionario.nome }}
+                                        — {{ funcionario.email }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                        >
+                            Criar vínculo →
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- VÍNCULOS ATUAIS -->
+
+        <section
+            class="surface"
+            style="margin-top:18px"
+        >
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Relações atuais
+                    </span>
+
+                    <span class="badge badge-yellow">
+                        {{ vinculos|length }}
+                        vínculo(s)
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Vínculos cadastrados
+                </h2>
+
+
+                {% if vinculos %}
+
+
+                    <div class="data-table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Responsável
+                                    </th>
+
+                                    <th>
+                                        Funcionário
+                                    </th>
+
+                                    <th>
+                                        Criado em
+                                    </th>
+
+                                    <th>
+                                        Ação
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for vinculo in vinculos %}
+
+                                    <tr>
+
+                                        <td>
+
+                                            <strong>
+                                                {{ vinculo.responsavel_nome }}
+                                            </strong>
+
+                                            <div
+                                                style="
+                                                    color:var(--pm-muted);
+                                                    font-size:11px;
+                                                    margin-top:4px;
+                                                "
+                                            >
+                                                {{ vinculo.responsavel_email }}
+                                            </div>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <strong>
+                                                {{ vinculo.funcionario_nome }}
+                                            </strong>
+
+                                            <div
+                                                style="
+                                                    color:var(--pm-muted);
+                                                    font-size:11px;
+                                                    margin-top:4px;
+                                                "
+                                            >
+                                                {{ vinculo.funcionario_email }}
+                                            </div>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            {{ vinculo.criado_em.strftime('%d/%m/%Y %H:%M') }}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <form
+                                                method="POST"
+                                                action="{{ url_for(
+                                                    'remover_vinculo',
+                                                    vinculo_id=vinculo.id
+                                                ) }}"
+                                            >
+
+                                                <button
+                                                    type="submit"
+                                                    class="button button-danger"
+                                                >
+                                                    Remover
+                                                </button>
+
+                                            </form>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="empty-state">
+
+                        <strong>
+                            Nenhum vínculo cadastrado.
+                        </strong>
+
+                        Crie uma associação entre responsável e funcionário.
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </section>
+
+
+        <p class="footer-note">
+            Ponto Miro • Vínculos
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

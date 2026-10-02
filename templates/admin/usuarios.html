@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Usuários | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_admin') }}"
+            class="brand"
+        >
+
+            <div class="brand-mark">
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+                </p>
+
+                <p class="brand-subtitle">
+                    Administração
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+            </span>
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="button button-danger"
+            >
+                Sair
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Administração
+                </span>
+
+                <h1>
+                    Usuários
+                </h1>
+
+                <p>
+                    Cadastre usuários e controle o acesso ao sistema.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <a
+                    href="{{ url_for('dashboard_admin') }}"
+                    class="button button-ghost"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </header>
+
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+            {% if mensagens %}
+
+                <div class="flash-stack">
+
+                    {% for category, message in mensagens %}
+
+                        <div class="flash flash-{{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- NOVO USUÁRIO -->
+
+        <section class="surface">
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Cadastro
+                    </span>
+
+                    <span class="badge badge-cyan">
+                        Novo usuário
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Criar usuário
+                </h2>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('criar_usuario') }}"
+                    style="margin-top:20px"
+                >
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="nome">
+                                Nome
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                placeholder="Nome completo"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                E-mail
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="usuario@exemplo.com"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="senha">
+                                Senha
+                            </label>
+
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                placeholder="Senha de acesso"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="tipo">
+                                Tipo de usuário
+                            </label>
+
+                            <select
+                                id="tipo"
+                                name="tipo"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Selecione o perfil
+                                </option>
+
+                                <option value="funcionario">
+                                    Funcionário
+                                </option>
+
+                                <option value="responsavel">
+                                    Responsável
+                                </option>
+
+                                <option value="admin">
+                                    Administrador
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                        >
+                            Criar usuário →
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- LISTA -->
+
+        <section
+            class="surface"
+            style="margin-top:18px"
+        >
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Cadastro atual
+                    </span>
+
+                    <span class="badge badge-yellow">
+                        {{ usuarios|length }}
+                        usuário(s)
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Usuários cadastrados
+                </h2>
+
+
+                {% if usuarios %}
+
+
+                    <div class="data-table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Nome
+                                    </th>
+
+                                    <th>
+                                        E-mail
+                                    </th>
+
+                                    <th>
+                                        Perfil
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Ação
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for usuario in usuarios %}
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>
+                                                {{ usuario.nome }}
+                                            </strong>
+                                        </td>
+
+
+                                        <td>
+                                            {{ usuario.email }}
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if usuario.tipo == "funcionario" %}
+
+                                                Funcionário
+
+                                            {% elif usuario.tipo == "responsavel" %}
+
+                                                Responsável
+
+                                            {% else %}
+
+                                                Administrador
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if usuario.ativo %}
+
+                                                <span class="badge badge-green">
+                                                    Ativo
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge badge-red">
+                                                    Inativo
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if usuario.id == session["usuario_id"] %}
+
+                                                <span class="badge badge-muted">
+                                                    Conta atual
+                                                </span>
+
+                                            {% else %}
+
+                                                <form
+                                                    method="POST"
+                                                    action="{{ url_for(
+                                                        'alternar_usuario',
+                                                        usuario_id=usuario.id
+                                                    ) }}"
+                                                >
+
+                                                    {% if usuario.ativo %}
+
+                                                        <button
+                                                            type="submit"
+                                                            class="button button-danger"
+                                                        >
+                                                            Desativar
+                                                        </button>
+
+                                                    {% else %}
+
+                                                        <button
+                                                            type="submit"
+                                                            class="button button-primary"
+                                                        >
+                                                            Ativar
+                                                        </button>
+
+                                                    {% endif %}
+
+                                                </form>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="empty-state">
+
+                        <strong>
+                            Nenhum usuário cadastrado.
+                        </strong>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </section>
+
+
+        <p class="footer-note">
+            Ponto Miro • Administração
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

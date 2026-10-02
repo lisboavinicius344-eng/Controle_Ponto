@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Ponto Miro | Administração
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_admin') }}"
+            class="brand"
+        >
+
+            <div
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+
+                </p>
+
+                <p class="brand-subtitle">
+                    Administração
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+
+            </span>
+
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="button button-danger"
+            >
+                Sair
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Núcleo administrativo
+                </span>
+
+                <h1>
+                    Controle sem ruído.
+                </h1>
+
+                <p>
+                    Gerencie usuários, jornadas, vínculos,
+                    auditoria e relatórios em um único espaço.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <section
+            class="grid-3"
+            style="margin-bottom:18px"
+        >
+
+
+            <article class="surface stat-card">
+
+                <div class="stat-label">
+                    Usuários
+                </div>
+
+                <div class="stat-value stat-accent-cyan">
+                    Gestão
+                </div>
+
+                <div class="stat-note">
+                    cadastro e status de acesso
+                </div>
+
+            </article>
+
+
+            <article class="surface stat-card">
+
+                <div class="stat-label">
+                    Jornadas
+                </div>
+
+                <div class="stat-value stat-accent-yellow">
+                    Configuração
+                </div>
+
+                <div class="stat-note">
+                    horários e carga diária
+                </div>
+
+            </article>
+
+
+            <article class="surface stat-card">
+
+                <div class="stat-label">
+                    Auditoria
+                </div>
+
+                <div class="stat-value">
+                    Histórico
+                </div>
+
+                <div class="stat-note">
+                    ações registradas no sistema
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <section class="grid-3">
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span class="eyebrow">
+                        01
+                    </span>
+
+                    <h2 class="card-title">
+                        Usuários
+                    </h2>
+
+                    <p class="card-text">
+                        Cadastre usuários e controle
+                        quem está ativo no sistema.
+                    </p>
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('usuarios_admin') }}"
+                            class="card-button primary"
+                        >
+                            Gerenciar usuários →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span
+                        class="eyebrow"
+                        style="color:var(--pm-yellow)"
+                    >
+                        02
+                    </span>
+
+                    <h2 class="card-title">
+                        Jornadas
+                    </h2>
+
+                    <p class="card-text">
+                        Crie jornadas e configure os horários
+                        de trabalho da equipe.
+                    </p>
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('jornadas_admin') }}"
+                            class="card-button button-yellow"
+                        >
+                            Gerenciar jornadas →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span class="eyebrow">
+                        03
+                    </span>
+
+                    <h2 class="card-title">
+                        Vínculos
+                    </h2>
+
+                    <p class="card-text">
+                        Defina quais funcionários pertencem
+                        a cada responsável.
+                    </p>
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('vinculos_admin') }}"
+                            class="card-button primary"
+                        >
+                            Gerenciar vínculos →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span
+                        class="eyebrow"
+                        style="color:var(--pm-yellow)"
+                    >
+                        04
+                    </span>
+
+                    <h2 class="card-title">
+                        Auditoria
+                    </h2>
+
+                    <p class="card-text">
+                        Consulte ações de login, alterações
+                        e operações registradas.
+                    </p>
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('auditoria_admin') }}"
+                            class="card-button button-yellow"
+                        >
+                            Consultar auditoria →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span class="eyebrow">
+                        05
+                    </span>
+
+                    <h2 class="card-title">
+                        Relatórios
+                    </h2>
+
+                    <p class="card-text">
+                        Analise carga prevista, horas trabalhadas
+                        e saldo por período.
+                    </p>
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('relatorios_admin') }}"
+                            class="card-button primary"
+                        >
+                            Abrir relatórios →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span
+                        class="eyebrow"
+                        style="color:#65717C"
+                    >
+                        06
+                    </span>
+
+                    <h2 class="card-title">
+                        Configurações
+                    </h2>
+
+                    <p class="card-text">
+                        Módulo reservado para configurações
+                        gerais do sistema.
+                    </p>
+
+                    <div class="card-action">
+
+                        <button
+                            type="button"
+                            class="card-button button-disabled"
+                            disabled
+                        >
+                            Em breve
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <p class="footer-note">
+            IDEIAS • PLAY • FURTHER
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
