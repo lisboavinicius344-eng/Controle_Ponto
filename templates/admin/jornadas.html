@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Jornadas | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+    <style>
+
+        .day-config-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, minmax(0, 1fr));
+
+            gap: 10px;
+
+        }
+
+
+        .day-config {
+
+            padding: 13px;
+
+            background: #080D12;
+
+            border:
+                1px solid
+                var(--pm-line);
+
+            border-radius: 13px;
+
+        }
+
+
+        .day-config-head {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .day-config-head label {
+
+            color:
+                var(--pm-text);
+
+            font-size: 12px;
+
+            font-weight: 800;
+
+        }
+
+
+        .day-config-fields {
+
+            display: grid;
+
+            gap: 8px;
+
+        }
+
+
+        .day-config-fields input {
+
+            width: 100%;
+
+            padding: 9px;
+
+            color:
+                var(--pm-text);
+
+            background: #05090D;
+
+            border:
+                1px solid
+                var(--pm-line-strong);
+
+            border-radius: 9px;
+
+            outline: none;
+
+        }
+
+
+        .field-label {
+
+            color:
+                var(--pm-muted);
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: .08em;
+
+            text-transform: uppercase;
+
+        }
+
+
+        @media (max-width: 1000px) {
+
+            .day-config-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .day-config-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_admin') }}"
+            class="brand"
+        >
+
+            <div class="brand-mark">
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+                </p>
+
+                <p class="brand-subtitle">
+                    Administração
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+            </span>
+
+            <a
+                href="{{ url_for('logout') }}"
+                class="button button-danger"
+            >
+                Sair
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Administração
+                </span>
+
+                <h1>
+                    Jornadas
+                </h1>
+
+                <p>
+                    Configure carga diária e horários de trabalho.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <a
+                    href="{{ url_for('dashboard_admin') }}"
+                    class="button button-ghost"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </header>
+
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+            {% if mensagens %}
+
+                <div class="flash-stack">
+
+                    {% for category, message in mensagens %}
+
+                        <div class="flash flash-{{ category }}">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- CRIAÇÃO -->
+
+        <section class="surface">
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Configuração
+                    </span>
+
+                    <span class="badge badge-cyan">
+                        Nova jornada
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Criar jornada
+                </h2>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('criar_jornada_admin') }}"
+                    style="margin-top:20px"
+                >
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="nome">
+                                Nome
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                placeholder="Ex.: Jornada Administrativa"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="carga_diaria">
+                                Carga diária (horas)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="carga_diaria"
+                                name="carga_diaria"
+                                min="0.5"
+                                max="24"
+                                step="0.5"
+                                placeholder="8"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label for="descricao">
+                                Descrição
+                            </label>
+
+                            <textarea
+                                id="descricao"
+                                name="descricao"
+                                placeholder="Descrição da jornada..."
+                            ></textarea>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div style="margin-top:24px">
+
+                        <div class="kicker-row">
+
+                            <span class="kicker">
+                                Horários
+                            </span>
+
+                            <span
+                                style="
+                                    color:var(--pm-muted);
+                                    font-size:11px;
+                                "
+                            >
+                                Marque somente os dias utilizados.
+                            </span>
+
+                        </div>
+
+
+                        <div class="day-config-grid">
+
+
+                            {% set dias = [
+                                (1, "Segunda-feira"),
+                                (2, "Terça-feira"),
+                                (3, "Quarta-feira"),
+                                (4, "Quinta-feira"),
+                                (5, "Sexta-feira"),
+                                (6, "Sábado"),
+                                (7, "Domingo")
+                            ] %}
+
+
+                            {% for numero, nome_dia in dias %}
+
+
+                                <div class="day-config">
+
+
+                                    <div class="day-config-head">
+
+                                        <input
+                                            type="checkbox"
+                                            id="ativo_{{ numero }}"
+                                            name="ativo_{{ numero }}"
+                                            value="1"
+                                        >
+
+                                        <label for="ativo_{{ numero }}">
+                                            {{ nome_dia }}
+                                        </label>
+
+                                    </div>
+
+
+                                    <div class="day-config-fields">
+
+
+                                        <div>
+
+                                            <div class="field-label">
+                                                Entrada
+                                            </div>
+
+                                            <input
+                                                type="time"
+                                                name="entrada_{{ numero }}"
+                                            >
+
+                                        </div>
+
+
+                                        <div>
+
+                                            <div class="field-label">
+                                                Início intervalo
+                                            </div>
+
+                                            <input
+                                                type="time"
+                                                name="inicio_intervalo_{{ numero }}"
+                                            >
+
+                                        </div>
+
+
+                                        <div>
+
+                                            <div class="field-label">
+                                                Fim intervalo
+                                            </div>
+
+                                            <input
+                                                type="time"
+                                                name="fim_intervalo_{{ numero }}"
+                                            >
+
+                                        </div>
+
+
+                                        <div>
+
+                                            <div class="field-label">
+                                                Saída
+                                            </div>
+
+                                            <input
+                                                type="time"
+                                                name="saida_{{ numero }}"
+                                            >
+
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+
+
+                            {% endfor %}
+
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                        >
+                            Criar jornada →
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- LISTA -->
+
+        <section
+            class="surface"
+            style="margin-top:18px"
+        >
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Jornadas cadastradas
+                    </span>
+
+                    <span class="badge badge-yellow">
+                        {{ jornadas|length }}
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Jornadas
+                </h2>
+
+
+                {% if jornadas %}
+
+
+                    <div class="data-table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Nome
+                                    </th>
+
+                                    <th>
+                                        Descrição
+                                    </th>
+
+                                    <th>
+                                        Carga
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Ação
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for jornada in jornadas %}
+
+                                    <tr>
+
+                                        <td>
+                                            <strong>
+                                                {{ jornada.nome }}
+                                            </strong>
+                                        </td>
+
+
+                                        <td>
+                                            {{ jornada.descricao or "—" }}
+                                        </td>
+
+
+                                        <td>
+                                            {{ jornada.carga_formatada }}
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if jornada.ativo %}
+
+                                                <span class="badge badge-green">
+                                                    Ativa
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge badge-red">
+                                                    Inativa
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <form
+                                                method="POST"
+                                                action="{{ url_for(
+                                                    'alternar_jornada',
+                                                    jornada_id=jornada.id
+                                                ) }}"
+                                            >
+
+                                                {% if jornada.ativo %}
+
+                                                    <button
+                                                        type="submit"
+                                                        class="button button-danger"
+                                                    >
+                                                        Desativar
+                                                    </button>
+
+                                                {% else %}
+
+                                                    <button
+                                                        type="submit"
+                                                        class="button button-primary"
+                                                    >
+                                                        Ativar
+                                                    </button>
+
+                                                {% endif %}
+
+                                            </form>
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="empty-state">
+
+                        <strong>
+                            Nenhuma jornada cadastrada.
+                        </strong>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </section>
+
+
+        <p class="footer-note">
+            Ponto Miro • Jornadas
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
