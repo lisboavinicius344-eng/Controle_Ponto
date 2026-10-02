@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ponto Miro - NÚCLEO. Controle de jornadas, frequência e acompanhamento.">
+<title>Gerenciar usuários | Ponto Miro</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+<div class="pm-shell">
+    <aside class="pm-sidebar">
+        <a class="pm-brand" href="{{ url_for('dashboard') }}">
+            <span class="pm-mark" aria-hidden="true">☠</span>
+            <span><span class="pm-brand-name">Ponto <strong>Miro</strong></span><span class="pm-brand-sub">NÚCLEO</span></span>
+        </a>
+        <nav class="pm-nav" aria-label="Navegação principal">
+            <span class="pm-nav-label">Navegação</span>
+            <a href="/admin" class=""><span class="nav-icon">🏠</span><span>Visão geral</span></a><a href="/admin/usuarios" class="active"><span class="nav-icon">◫</span><span>Usuários</span></a><a href="/admin/jornadas" class=""><span class="nav-icon">◷</span><span>Jornadas</span></a><a href="/admin/vinculos" class=""><span class="nav-icon">↔</span><span>Vínculos</span></a><a href="/admin/auditoria" class=""><span class="nav-icon">⌁</span><span>Auditoria</span></a><a href="/admin/relatorios" class=""><span class="nav-icon">▦</span><span>Relatórios</span></a>
+        </nav>
+        <div class="pm-sidebar-footer"><a href="{{ url_for('logout') }}">↗ Encerrar sessão</a></div>
+    </aside>
+    <div class="pm-main">
+        <header class="pm-topbar">
+            <div>
+                <span class="pm-eyebrow">Ponto Miro / NÚCLEO</span>
+            </div>
+            <div class="pm-user">
+                <div class="pm-user-meta"><div class="pm-user-name">{{ nome }}</div><div class="pm-user-role">Administrador</div></div>
+                <div class="pm-avatar" aria-hidden="true">{{ nome[0]|upper }}</div>
+            </div>
+        </header>
+        <main class="pm-content">
+
+<div class="pm-page-head"><div><span class="pm-eyebrow">Administração</span><h1>Usuários</h1><p>Cadastre, consulte e gerencie os usuários do sistema.</p></div><a href="{{ url_for('dashboard_admin') }}" class="pm-btn pm-btn-ghost back-button">← Painel</a></div>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+<section class="card"><div class="pm-section-title"><div><h2>Novo usuário</h2><p>Crie um acesso e defina seu nível de permissão.</p></div></div><form method="POST" action="{{ url_for('criar_usuario') }}"><div class="form-grid"><div class="form-group"><label for="nome">Nome</label><input type="text" id="nome" name="nome" placeholder="Nome completo" required></div><div class="form-group"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="usuario@email.com" required></div><div class="form-group"><label for="senha">Senha</label><input type="password" id="senha" name="senha" placeholder="Senha" required></div><div class="form-group"><label for="tipo">Tipo de usuário</label><select id="tipo" name="tipo" required><option value="">Selecione</option><option value="funcionario">Funcionário</option><option value="responsavel">Responsável</option><option value="admin">Administrador</option></select></div></div><button type="submit" class="submit-button">Criar usuário</button></form></section>
+<section class="records"><div class="pm-section-title"><div><h3>Usuários cadastrados</h3><p>{{ usuarios|length }} registro(s) no sistema.</p></div></div>{% if usuarios %}<div class="table-wrapper"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Tipo</th><th>Status</th><th>Ação</th></tr></thead><tbody>{% for usuario in usuarios %}<tr><td><span class="user-name">{{ usuario.nome }}</span></td><td>{{ usuario.email }}</td><td>{% if usuario.tipo == 'funcionario' %}<span class="badge badge-funcionario">Funcionário</span>{% elif usuario.tipo == 'responsavel' %}<span class="badge badge-responsavel">Responsável</span>{% elif usuario.tipo == 'admin' %}<span class="badge badge-admin">Administrador</span>{% else %}<span class="badge">{{ usuario.tipo }}</span>{% endif %}</td><td>{% if usuario.ativo %}<span class="status status-ativo">Ativo</span>{% else %}<span class="status status-inativo">Inativo</span>{% endif %}</td><td>{% if usuario.id == session['usuario_id'] %}<span class="status status-ativo">Conta atual</span>{% else %}<form method="POST" action="{{ url_for('alternar_usuario', usuario_id=usuario.id) }}" class="action-form">{% if usuario.ativo %}<button type="submit" class="action-button pm-btn-danger">Desativar</button>{% else %}<button type="submit" class="action-button pm-btn-success">Ativar</button>{% endif %}</form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">Nenhum usuário cadastrado.</p>{% endif %}</section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

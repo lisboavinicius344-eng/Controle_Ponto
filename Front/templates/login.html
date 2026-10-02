@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ponto Miro - NÚCLEO. Controle de jornadas e frequência.">
+<title>Login | Ponto Miro - NÚCLEO</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+<main class="login-page">
+    <section class="login-layout" aria-labelledby="titulo-login">
+        <div class="login-visual">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">☠</div>
+                <div><p class="brand-name">Ponto <span>Miro</span></p><p class="brand-subtitle">NÚCLEO</p></div>
+            </div>
+            <div class="visual-copy">
+                <span class="eyebrow">Same curiosity. Different angle.</span>
+                <h1>Um ponto. <span>Uma visão.</span></h1>
+                <p>Organize jornadas, registros e acompanhamento em uma experiência única, direta e visual.</p>
+                <div class="visual-phrase"><i></i><span>IDEAS · PLAY · FURTHER</span></div>
+            </div>
+        </div>
+        <section class="login-card">
+            <div class="login-header">
+                <span class="eyebrow">Acesso ao sistema</span>
+                <h2 id="titulo-login">Bem-vindo.</h2>
+                <p>Entre com suas credenciais para acessar o Ponto Miro.</p>
+            </div>
+            {% with mensagens = get_flashed_messages() %}
+                {% if mensagens %}<div class="message" role="alert">{{ mensagens[0] }}</div>{% endif %}
+            {% endwith %}
+            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+                <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" autocomplete="email" required autofocus></div>
+                <div class="field">
+                    <div class="field-label-row"><label for="senha">Senha</label><a href="#" class="text-link" id="forgot-password">Esqueci minha senha</a></div>
+                    <div class="password-wrapper"><input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required><button type="button" class="toggle-password" id="toggle-password" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+                </div>
+                <label class="remember"><input type="checkbox" name="lembrar"><span>Lembrar de mim</span></label>
+                <button type="submit" class="submit-button">Entrar</button>
+            </form>
+            <footer class="login-footer"><span>Ponto Miro - NÚCLEO</span><span class="separator">—</span><span>Controle de jornadas e frequência</span></footer>
+        </section>
+    </section>
+</main>
+<script>
+const togglePassword=document.getElementById('toggle-password');
+const passwordInput=document.getElementById('senha');
+if(togglePassword&&passwordInput){togglePassword.addEventListener('click',()=>{const hidden=passwordInput.type==='password';passwordInput.type=hidden?'text':'password';togglePassword.textContent=hidden?'Ocultar':'Mostrar';togglePassword.setAttribute('aria-label',hidden?'Ocultar senha':'Mostrar senha');togglePassword.setAttribute('aria-pressed',hidden?'true':'false');});}
+const forgotPassword=document.getElementById('forgot-password');
+if(forgotPassword){forgotPassword.addEventListener('click',(event)=>{event.preventDefault();alert('A recuperação de senha ainda será implementada.');});}
+</script>
+</body>
+</html>

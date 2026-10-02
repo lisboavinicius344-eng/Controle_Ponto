@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ponto Miro - NÚCLEO. Controle de jornadas, frequência e acompanhamento.">
+<title>Painel do Funcionário | Ponto Miro</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+<div class="pm-shell">
+    <aside class="pm-sidebar">
+        <a class="pm-brand" href="{{ url_for('dashboard') }}">
+            <span class="pm-mark" aria-hidden="true">☠</span>
+            <span><span class="pm-brand-name">Ponto <strong>Miro</strong></span><span class="pm-brand-sub">NÚCLEO</span></span>
+        </a>
+        <nav class="pm-nav" aria-label="Navegação principal">
+            <span class="pm-nav-label">Navegação</span>
+            <a href="/funcionario" class="active"><span class="nav-icon">🏠</span><span>Painel</span></a><a href="/ponto" class=""><span class="nav-icon">⏱</span><span>Registrar ponto</span></a><a href="/minha-jornada" class=""><span class="nav-icon">◷</span><span>Minha jornada</span></a><a href="/justificativas" class=""><span class="nav-icon">✦</span><span>Justificativas</span></a>
+        </nav>
+        <div class="pm-sidebar-footer"><a href="{{ url_for('logout') }}">↗ Encerrar sessão</a></div>
+    </aside>
+    <div class="pm-main">
+        <header class="pm-topbar">
+            <div>
+                <span class="pm-eyebrow">Ponto Miro / NÚCLEO</span>
+            </div>
+            <div class="pm-user">
+                <div class="pm-user-meta"><div class="pm-user-name">{{ nome }}</div><div class="pm-user-role">Funcionário</div></div>
+                <div class="pm-avatar" aria-hidden="true">{{ nome[0]|upper }}</div>
+            </div>
+        </header>
+        <main class="pm-content">
+
+<div class="pm-hero">
+    <span class="pm-eyebrow">Painel do funcionário</span>
+    <h2>Olá, {{ nome }}.<br>Seu dia começa em um ponto.</h2>
+    <p>Registre sua jornada, consulte seus horários e acompanhe suas justificativas em um só lugar.</p>
+</div>
+
+<section class="action-grid">
+    <article class="action-card">
+        <div><div class="action-icon">⏱</div><h3>Registrar ponto</h3><p>Faça o próximo registro da sua jornada com um único toque.</p></div>
+        <a href="{{ url_for('ponto') }}" class="card-button">Abrir registro</a>
+    </article>
+    <article class="action-card">
+        <div><div class="action-icon">◷</div><h3>Minha jornada</h3><p>Consulte a jornada cadastrada e os horários previstos para cada dia.</p></div>
+        <a href="{{ url_for('minha_jornada') }}" class="card-button">Ver jornada</a>
+    </article>
+    <article class="action-card">
+        <div><div class="action-icon">✦</div><h3>Justificativas</h3><p>Envie uma justificativa e acompanhe o andamento da análise.</p></div>
+        <a href="{{ url_for('justificativas') }}" class="card-button">Acessar justificativas</a>
+    </article>
+</section>
+<section class="card mt-20">
+    <div class="pm-section-title"><div><h2>Ponto Miro</h2><p>Pessoas, jornadas e resultados em um só lugar.</p></div><span class="status status-ativo">Sistema ativo</span></div>
+    <p class="pm-note">A navegação foi desenhada para deixar as ações principais visíveis, reduzir ruído e fazer do registro de ponto o centro da rotina.</p>
+</section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

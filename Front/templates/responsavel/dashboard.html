@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ponto Miro - NÚCLEO. Controle de jornadas, frequência e acompanhamento.">
+<title>Painel do Responsável | Ponto Miro</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+<div class="pm-shell">
+    <aside class="pm-sidebar">
+        <a class="pm-brand" href="{{ url_for('dashboard') }}">
+            <span class="pm-mark" aria-hidden="true">☠</span>
+            <span><span class="pm-brand-name">Ponto <strong>Miro</strong></span><span class="pm-brand-sub">NÚCLEO</span></span>
+        </a>
+        <nav class="pm-nav" aria-label="Navegação principal">
+            <span class="pm-nav-label">Navegação</span>
+            <a href="/responsavel" class="active"><span class="nav-icon">🏠</span><span>Visão geral</span></a><a href="/responsavel/justificativas" class=""><span class="nav-icon">◉</span><span>Justificativas</span></a>
+        </nav>
+        <div class="pm-sidebar-footer"><a href="{{ url_for('logout') }}">↗ Encerrar sessão</a></div>
+    </aside>
+    <div class="pm-main">
+        <header class="pm-topbar">
+            <div>
+                <span class="pm-eyebrow">Ponto Miro / NÚCLEO</span>
+            </div>
+            <div class="pm-user">
+                <div class="pm-user-meta"><div class="pm-user-name">{{ nome }}</div><div class="pm-user-role">Responsável</div></div>
+                <div class="pm-avatar" aria-hidden="true">{{ nome[0]|upper }}</div>
+            </div>
+        </header>
+        <main class="pm-content">
+
+<div class="pm-page-head"><div><span class="pm-eyebrow">Acompanhamento</span><h1>Visão geral</h1><p>Monitore os funcionários vinculados e acesse seus registros.</p></div><a href="{{ url_for('justificativas_responsavel') }}" class="pm-btn pm-btn-primary">Ver justificativas</a></div>
+<section class="pm-grid-3"><div class="pm-metric"><span>Funcionários vinculados</span><strong>{{ funcionarios|length }}</strong><small>pessoas sob acompanhamento</small></div><div class="pm-metric"><span>Foco</span><strong>Rotina</strong><small>registros e jornadas</small></div><div class="pm-metric"><span>Atalho</span><strong>Justificar</strong><small>analise ocorrências pendentes</small></div></section>
+<section class="card"><div class="pm-section-title"><div><h2>Funcionários</h2><p>Selecione uma pessoa para consultar os registros do dia.</p></div></div>
+{% if funcionarios %}<div class="grid">{% for funcionario in funcionarios %}<article class="action-card"><div><div class="action-icon">◉</div><h3>{{ funcionario.nome }}</h3><p>{{ funcionario.email }}</p></div><a href="{{ url_for('registros_funcionario', funcionario_id=funcionario.id) }}" class="card-button">Ver registros</a></article>{% endfor %}</div>{% else %}<p class="empty">Nenhum funcionário está vinculado a você no momento.</p>{% endif %}
+</section>
+        </main>
+    </div>
+</div>
+</body>
+</html>
