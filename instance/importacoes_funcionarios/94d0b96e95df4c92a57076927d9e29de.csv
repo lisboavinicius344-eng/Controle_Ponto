@@ -1,0 +1,3 @@
+Nome;CPF;E-mail;Setor;Cargo
+Funcionario Valido;52998224725;valido.teste@exemplo.com;Tecnologia;Estagiário
+Funcionario Invalido;12345678900;invalido.teste@exemplo.com;Tecnologia;Estagiário

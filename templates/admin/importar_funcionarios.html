@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Importar funcionários | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+    <style>
+
+        .import-card {
+            margin-top: 18px;
+        }
+
+        .upload-box {
+            padding: 24px;
+            border: 1px dashed #3a4653;
+            border-radius: 12px;
+            background: #0b1016;
+        }
+
+        .upload-box input[type="file"] {
+            width: 100%;
+            margin-top: 10px;
+            color: var(--pm-text);
+            font-size: 12px;
+        }
+
+        .helper-text {
+            margin-top: 8px;
+            color: var(--pm-muted);
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .format-box {
+            margin-top: 18px;
+            padding: 16px;
+            border: 1px solid #232c36;
+            border-radius: 10px;
+            background: #0b1016;
+        }
+
+        .format-box strong {
+            color: var(--pm-cyan);
+        }
+
+        .format-code {
+            margin-top: 10px;
+            padding: 12px;
+            overflow-x: auto;
+            border-radius: 8px;
+            background: #070a0e;
+            color: #d5dde6;
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .summary-item {
+            padding: 16px;
+            border: 1px solid #252e38;
+            border-radius: 10px;
+            background: #0d1218;
+        }
+
+        .summary-item span {
+            display: block;
+            color: var(--pm-muted);
+            font-size: 10px;
+            margin-bottom: 6px;
+        }
+
+        .summary-item strong {
+            color: #ffffff;
+            font-size: 20px;
+        }
+
+        .summary-item.valid strong {
+            color: var(--pm-cyan);
+        }
+
+        .summary-item.invalid strong {
+            color: var(--pm-yellow);
+        }
+
+        .table-status-ok,
+        .table-status-error {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .table-status-ok {
+            color: var(--pm-cyan);
+            background: rgba(0, 240, 229, 0.08);
+            border: 1px solid rgba(0, 240, 229, 0.18);
+        }
+
+        .table-status-error {
+            color: #ff9a9a;
+            background: rgba(255, 80, 80, 0.08);
+            border: 1px solid rgba(255, 80, 80, 0.18);
+        }
+
+        .error-list {
+            margin: 7px 0 0 16px;
+            color: #ff9a9a;
+            font-size: 10px;
+            line-height: 1.45;
+        }
+
+        .credentials-warning {
+            margin: 18px 0;
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 216, 0, 0.22);
+            border-radius: 10px;
+            background: rgba(255, 216, 0, 0.06);
+            color: #e8d56d;
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+        .credential-password {
+            font-family: Consolas, monospace;
+            color: var(--pm-yellow);
+            font-size: 11px;
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 820px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="site-shell">
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_admin') }}"
+            class="brand"
+        >
+
+            <div class="brand-mark">
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+                </p>
+
+                <p class="brand-subtitle">
+                    Administração
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+            </span>
+
+            <form
+    method="POST"
+    action="{{ url_for('logout') }}"
+>
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token }}"
+    >
+
+    <button
+        type="submit"
+        class="button button-danger"
+    >
+        Sair
+    </button>
+</form>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Usuários
+                </span>
+
+                <h1>
+                    Importar funcionários
+                </h1>
+
+                <p>
+                    Cadastre vários funcionários de uma vez por meio de um arquivo CSV.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <a
+                    href="{{ url_for('usuarios_admin') }}"
+                    class="button button-ghost"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </header>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        {% if resultado %}
+
+            <section class="surface import-card">
+
+                <div class="card-content">
+
+                    <div class="kicker-row">
+                        <span class="kicker">
+                            Concluído
+                        </span>
+
+                        <span class="badge badge-green">
+                            {{ resultado.quantidade }} funcionário(s)
+                        </span>
+                    </div>
+
+                    <h2 class="card-title">
+                        Importação concluída
+                    </h2>
+
+                    <p class="section-description">
+                        {{ resultado.mensagem }}
+                    </p>
+
+                    <div class="credentials-warning">
+                        <strong>Atenção:</strong>
+                        as senhas abaixo são temporárias e estão sendo exibidas
+                        somente nesta tela. Guarde-as antes de sair. Nenhuma senha
+                        em texto puro foi armazenada no banco de dados.
+                    </div>
+
+                    <div class="data-table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Funcionário</th>
+                                    <th>E-mail</th>
+                                    <th>Senha temporária</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for credencial in resultado.credenciais %}
+                                    <tr>
+                                        <td>
+                                            <strong>
+                                                {{ credencial.nome }}
+                                            </strong>
+                                        </td>
+
+                                        <td>
+                                            {{ credencial.email }}
+                                        </td>
+
+                                        <td>
+                                            <span class="credential-password">
+                                                {{ credencial.senha_temporaria }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="action-row">
+                        <a
+                            href="{{ url_for('usuarios_admin') }}"
+                            class="button button-primary"
+                        >
+                            Ir para usuários
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% elif not previa_disponivel %}
+
+            <section class="surface import-card">
+
+                <div class="card-content">
+
+                    <div class="kicker-row">
+                        <span class="kicker">
+                            Importação
+                        </span>
+
+                        <span class="badge badge-cyan">
+                            CSV
+                        </span>
+                    </div>
+
+                    <h2 class="card-title">
+                        Selecione o arquivo
+                    </h2>
+
+                    <p class="section-description">
+                        O sistema vai validar o arquivo e mostrar uma pré-visualização
+                        antes de qualquer funcionário ser criado.
+                    </p>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('importar_funcionarios_admin') }}"
+                        enctype="multipart/form-data"
+                    >
+                    
+                   <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token }}"
+    >
+
+                        <div class="upload-box">
+
+                            <label for="arquivo">
+                                Arquivo CSV
+                            </label>
+
+                            <input
+                                type="file"
+                                id="arquivo"
+                                name="arquivo"
+                                accept=".csv,text/csv"
+                                required
+                            >
+
+                            <p class="helper-text">
+                                UTF-8, separado por ponto e vírgula (;), até 500 funcionários.
+                            </p>
+
+                        </div>
+
+                        <div class="format-box">
+                            <strong>Formato obrigatório</strong>
+
+                            <div class="format-code">
+                                Nome;CPF;E-mail;Setor;Cargo
+                            </div>
+                        </div>
+
+                        <div class="action-row">
+
+                            <a
+                                href="{{ url_for('modelo_importacao_funcionarios') }}"
+                                class="button button-ghost"
+                            >
+                                Baixar modelo CSV
+                            </a>
+
+                            <button
+                                type="submit"
+                                class="button button-primary"
+                            >
+                                Validar arquivo →
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        {% else %}
+
+            <section class="surface import-card">
+
+                <div class="card-content">
+
+                    <div class="kicker-row">
+                        <span class="kicker">
+                            Pré-visualização
+                        </span>
+
+                        <span class="badge badge-yellow">
+                            {{ linhas|length }} registro(s)
+                        </span>
+                    </div>
+
+                    <h2 class="card-title">
+                        Confira os dados antes de importar
+                    </h2>
+
+                    <p class="section-description">
+                        Nenhum usuário será criado até que você confirme a importação.
+                        Funcionários importados não recebem jornada automaticamente.
+                    </p>
+
+                    <div class="summary-grid">
+
+                        <div class="summary-item valid">
+                            <span>
+                                Prontos para importar
+                            </span>
+                            <strong>
+                                {{ validas }}
+                            </strong>
+                        </div>
+
+                        <div class="summary-item invalid">
+                            <span>
+                                Com problemas
+                            </span>
+                            <strong>
+                                {{ invalidas }}
+                            </strong>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>
+                                Total
+                            </span>
+                            <strong>
+                                {{ linhas|length }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    {% if erros_globais %}
+                        {% for erro in erros_globais %}
+                            <div class="message danger">
+                                {{ erro }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <div class="data-table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Linha</th>
+                                    <th>Nome</th>
+                                    <th>CPF</th>
+                                    <th>E-mail</th>
+                                    <th>Setor</th>
+                                    <th>Cargo</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for linha in linhas %}
+                                    <tr>
+                                        <td>
+                                            {{ linha.linha }}
+                                        </td>
+
+                                        <td>
+                                            {{ linha.nome or "—" }}
+                                        </td>
+
+                                        <td>
+                                            {{ linha.cpf or "—" }}
+                                        </td>
+
+                                        <td>
+                                            {{ linha.email or "—" }}
+                                        </td>
+
+                                        <td>
+                                            {{ linha.setor or "—" }}
+                                        </td>
+
+                                        <td>
+                                            {{ linha.cargo or "—" }}
+                                        </td>
+
+                                        <td>
+
+                                            {% if linha.valida %}
+                                                <span class="table-status-ok">
+                                                    Pronto para importar
+                                                </span>
+                                            {% else %}
+                                                <span class="table-status-error">
+                                                    Corrigir dados
+                                                </span>
+
+                                                <ul class="error-list">
+                                                    {% for erro in linha.erros %}
+                                                        <li>
+                                                            {{ erro }}
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            {% endif %}
+
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="action-row">
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('cancelar_importacao_funcionarios') }}"
+                        >
+
+                        <input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token }}"
+>
+
+                            <button
+                                type="submit"
+                                class="button button-ghost"
+                            >
+                                Descartar prévia
+                            </button>
+                        </form>
+
+                        {% if invalidas == 0 and validas > 0 %}
+                            <form
+                                method="POST"
+                                action="{{ url_for('confirmar_importacao_funcionarios') }}"
+                            >
+
+                            <input
+    type="hidden"
+    name="csrf_token"
+    value="{{ csrf_token }}"
+>
+
+                                <button
+                                    type="submit"
+                                    class="button button-primary"
+                                    onclick="return confirm('Confirma a importação dos funcionários válidos?');"
+                                >
+                                    Confirmar importação →
+                                </button>
+                            </form>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+
+        <p class="footer-note">
+            Ponto Miro • Importação de funcionários
+        </p>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

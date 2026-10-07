@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Justificativas | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_funcionario') }}"
+            class="brand"
+        >
+
+            <div
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+
+                </p>
+
+                <p class="brand-subtitle">
+                    Funcionário
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+
+            </span>
+
+           <form
+    method="POST"
+    action="{{ url_for('logout') }}"
+>
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token }}"
+    >
+
+    <button
+        type="submit"
+        class="button button-danger"
+    >
+        Sair
+    </button>
+</form>
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Ocorrências
+                </span>
+
+                <h1>
+                    Minhas justificativas
+                </h1>
+
+                <p>
+                    Envie e acompanhe as justificativas
+                    relacionadas à sua jornada.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <a
+                    href="{{ url_for('dashboard_funcionario') }}"
+                    class="button button-ghost"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </header>
+
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+            {% if mensagens %}
+
+                <div class="flash-stack">
+
+                    {% for category, message in mensagens %}
+
+                        <div class="flash flash-{{ category }}">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- NOVA JUSTIFICATIVA -->
+
+        <section class="surface">
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Nova ocorrência
+                    </span>
+
+                    <span class="badge badge-yellow">
+                        Envio
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Nova justificativa
+                </h2>
+
+
+                <p class="card-text">
+                    Informe a data, o tipo da ocorrência
+                    e explique o motivo da justificativa.
+                </p>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('enviar_justificativa') }}"
+                    style="margin-top:22px"
+                >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token }}"
+                >
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label for="data_referencia">
+                                Data da ocorrência
+                            </label>
+
+                            <input
+                                type="date"
+                                id="data_referencia"
+                                name="data_referencia"
+                                max="{{ hoje }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="tipo">
+                                Tipo
+                            </label>
+
+                            <select
+                                id="tipo"
+                                name="tipo"
+                                required
+                            >
+
+                                <option
+                                    value=""
+                                    selected
+                                    disabled
+                                >
+                                    Selecione o tipo
+                                </option>
+
+                                <option value="atraso">
+                                    Atraso
+                                </option>
+
+                                <option value="saida_antecipada">
+                                    Saída antecipada
+                                </option>
+
+                                <option value="falta">
+                                    Falta
+                                </option>
+
+                                <option value="esquecimento_ponto">
+                                    Esquecimento de ponto
+                                </option>
+
+                                <option value="outro">
+                                    Outro
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <label for="descricao">
+                                Descrição
+                            </label>
+
+                            <textarea
+                                id="descricao"
+                                name="descricao"
+                                placeholder="Descreva a ocorrência e sua justificativa..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                        >
+                            Enviar justificativa →
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTÓRICO -->
+
+        <section
+            class="surface"
+            style="margin-top:18px"
+        >
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Histórico
+                    </span>
+
+                    <span class="badge badge-cyan">
+                        {{ justificativas|length }}
+                        registro(s)
+                    </span>
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Minhas justificativas
+                </h2>
+
+
+                {% if justificativas %}
+
+
+                    <div class="data-table-wrap">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Data
+                                    </th>
+
+                                    <th>
+                                        Tipo
+                                    </th>
+
+                                    <th>
+                                        Descrição
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Análise
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for justificativa in justificativas %}
+
+                                    <tr>
+
+                                        <td>
+                                            {{
+                                                justificativa.data_referencia.strftime(
+                                                    '%d/%m/%Y'
+                                                )
+                                            }}
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if justificativa.tipo == "atraso" %}
+                                                Atraso
+                                            {% elif justificativa.tipo == "saida_antecipada" %}
+                                                Saída antecipada
+                                            {% elif justificativa.tipo == "falta" %}
+                                                Falta
+                                            {% elif justificativa.tipo == "esquecimento_ponto" %}
+                                                Esquecimento de ponto
+                                            {% else %}
+                                                Outro
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <td>
+                                            {{ justificativa.descricao }}
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if justificativa.status == "pendente" %}
+
+                                                <span class="badge badge-yellow">
+                                                    Pendente
+                                                </span>
+
+                                            {% elif justificativa.status == "aprovada" %}
+
+                                                <span class="badge badge-green">
+                                                    Aprovada
+                                                </span>
+
+                                            {% else %}
+
+                                                <span class="badge badge-red">
+                                                    Rejeitada
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            {% if justificativa.observacao_analise %}
+
+                                                <div>
+                                                    {{ justificativa.observacao_analise }}
+                                                </div>
+
+                                            {% elif justificativa.nome_analisador %}
+
+                                                <div>
+                                                    Analisado por
+                                                    <strong>
+                                                        {{ justificativa.nome_analisador }}
+                                                    </strong>
+                                                </div>
+
+                                            {% else %}
+
+                                                <span
+                                                    style="color:var(--pm-muted)"
+                                                >
+                                                    Aguardando análise.
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="empty-state">
+
+                        <strong>
+                            Nenhuma justificativa cadastrada.
+                        </strong>
+
+                        Quando você enviar uma justificativa,
+                        ela aparecerá aqui.
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </section>
+
+
+        <p class="footer-note">
+            IDEIAS • PLAY • FURTHER
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

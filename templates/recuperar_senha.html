@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Recuperar senha | Ponto Miro</title>
+
+    <style>
+
+:root {
+    --pm-bg: #080b10;
+    --pm-panel: #10151d;
+    --pm-panel-2: #0c1118;
+    --pm-border: #252d38;
+    --pm-border-soft: rgba(0, 240, 229, 0.16);
+    --pm-text: #ffffff;
+    --pm-muted: #7f8996;
+    --pm-cyan: #00F0E5;
+    --pm-yellow: #FFD800;
+    --pm-danger: #ff7b7b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(0, 240, 229, 0.07),
+            transparent 34%
+        ),
+        var(--pm-bg);
+    color: var(--pm-text);
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+.auth-page {
+    width: 100%;
+    max-width: 460px;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.brand-mark {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 240, 229, 0.28);
+    border-radius: 14px;
+    background: rgba(0, 240, 229, 0.05);
+    color: var(--pm-cyan);
+    font-size: 22px;
+    box-shadow: 0 0 24px rgba(0, 240, 229, 0.07);
+}
+
+.brand-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand-name .accent {
+    color: var(--pm-cyan);
+}
+
+.brand-subtitle {
+    margin-top: 5px;
+    color: var(--pm-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.auth-card {
+    background: linear-gradient(
+        180deg,
+        rgba(17, 21, 28, 0.98),
+        rgba(13, 18, 24, 0.98)
+    );
+    border: 1px solid var(--pm-border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, 0.28),
+        0 0 30px rgba(0, 240, 229, 0.025);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--pm-cyan);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+}
+
+h1 {
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    color: var(--pm-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.flash-stack {
+    display: grid;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.flash {
+    padding: 11px 13px;
+    border: 1px solid;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.flash.success {
+    color: var(--pm-cyan);
+    background: rgba(0, 240, 229, 0.06);
+    border-color: rgba(0, 240, 229, 0.20);
+}
+
+.flash.danger {
+    color: var(--pm-danger);
+    background: rgba(255, 80, 80, 0.06);
+    border-color: rgba(255, 80, 80, 0.20);
+}
+
+.flash.warning {
+    color: var(--pm-yellow);
+    background: rgba(255, 216, 0, 0.06);
+    border-color: rgba(255, 216, 0, 0.20);
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #b7bec8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #2b333e;
+    border-radius: 9px;
+    outline: none;
+    background: #090d13;
+    color: var(--pm-text);
+    font-size: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+    color: #525c68;
+}
+
+.field input:focus {
+    border-color: var(--pm-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 240, 229, 0.07);
+}
+
+.password-hint {
+    margin-top: 7px;
+    color: #626d7a;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.submit-button {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    border: 1px solid var(--pm-cyan);
+    border-radius: 9px;
+    background: var(--pm-cyan);
+    color: #000000;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.submit-button:hover {
+    box-shadow: 0 0 20px rgba(0, 240, 229, 0.18);
+    transform: translateY(-1px);
+}
+
+.back-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+    color: var(--pm-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--pm-cyan);
+}
+
+.security-note {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #202731;
+    color: #626d7a;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.footer-note {
+    margin-top: 16px;
+    color: #4f5864;
+    font-size: 9px;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 16px;
+    }
+
+    .auth-card {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="auth-page">
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                ☠
+            </div>
+
+            <p class="brand-name">
+                Ponto <span class="accent">Miro</span>
+            </p>
+
+            <p class="brand-subtitle">
+                NÚCLEO
+            </p>
+
+        </div>
+
+
+        <section class="auth-card">
+
+            <span class="eyebrow">
+                Acesso
+            </span>
+
+            <h1>
+                Recuperar senha
+            </h1>
+
+            <p class="subtitle">
+                Informe o e-mail cadastrado para iniciar
+                o processo de recuperação da sua conta.
+            </p>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+            <form
+                method="POST"
+                action="{{ url_for('recuperar_senha') }}"
+            >
+
+            <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token }}"
+>
+
+                <div class="field">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seu@email.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                >
+                    Solicitar recuperação
+                </button>
+
+            </form>
+
+
+            <a
+                href="{{ url_for('login') }}"
+                class="back-link"
+            >
+                ← Voltar para o login
+            </a>
+
+
+            <div class="security-note">
+                Por segurança, o link de recuperação possui
+                validade limitada e pode ser utilizado uma
+                única vez.
+            </div>
+
+        </section>
+
+
+        <p class="footer-note">
+            Ponto Miro • Recuperação de acesso
+        </p>
+
+    </main>
+
+</body>
+
+</html>

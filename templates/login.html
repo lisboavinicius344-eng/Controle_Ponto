@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Ponto Miro - sistema de jornadas e frequência."
+    >
+
+    <title>
+        Login | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/login.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<main class="login-page">
+
+    <div class="login-layout">
+
+
+        <!-- IDENTIDADE -->
+
+        <section
+            class="brand-panel"
+            aria-label="Identidade do Ponto Miro"
+        >
+
+            <div class="brand-lockup">
+
+                <div
+                    class="brand-mark"
+                    aria-hidden="true"
+                >
+                    ☠
+                </div>
+
+                <div>
+
+                    <p class="brand-name">
+
+                        Ponto
+
+                        <span class="accent">
+
+                            Miro
+
+                        </span>
+
+                    </p>
+
+                    <p class="brand-subtitle">
+
+                        Núcleo
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-copy">
+
+                <span class="eyebrow">
+
+                    Controle de jornada
+
+                </span>
+
+                <h1>
+
+                    Ideias.
+
+                    <span style="color:var(--pm-cyan)">
+
+                        Ponto.
+
+                    </span>
+
+                    Progresso.
+
+                </h1>
+
+                <p>
+
+                    Uma experiência simples para registrar
+                    jornadas, acompanhar frequência e manter
+                    cada informação no lugar certo.
+
+                </p>
+
+                <div class="hero-line"></div>
+
+            </div>
+
+
+            <div class="brand-tagline">
+
+                <span>
+
+                    IDEIAS
+
+                </span>
+
+                &nbsp;&nbsp;
+
+                <span>
+
+                    PLAY
+
+                </span>
+
+                &nbsp;&nbsp;
+
+                <span>
+
+                    FURTHER
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- LOGIN -->
+
+        <section class="login-panel">
+
+            <div class="login-card">
+
+
+                <header class="login-header">
+
+                    <span class="eyebrow">
+
+                        Acesso ao sistema
+
+                    </span>
+
+                    <h2>
+
+                        Bem-vindo
+
+                    </h2>
+
+                    <p>
+
+                        Entre com suas credenciais para acessar
+                        o Ponto Miro.
+
+                    </p>
+
+                </header>
+
+
+
+                {% with mensagens = get_flashed_messages() %}
+
+                    {% if mensagens %}
+
+                        <div class="message-stack">
+
+                            {% for mensagem in mensagens %}
+
+                                <div
+                                    class="message message-error"
+                                    role="alert"
+                                >
+
+                                    {{ mensagem }}
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('login') }}"
+                    class="login-form"
+                >
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token }}"
+                    >
+
+
+                    <div class="field">
+
+                        <label for="email">
+
+                            E-mail
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seu.email@exemplo.com"
+                            autocomplete="email"
+                            required
+                            autofocus
+                        >
+
+                    </div>
+
+
+
+                    <div class="field">
+
+                        <div class="field-row">
+
+                            <label for="senha">
+
+                                Senha
+
+                            </label>
+
+                            <a
+                                href="{{ url_for('recuperar_senha') }}"
+                                class="text-link"
+                            >
+
+                                Esqueci minha senha
+
+                            </a>
+
+                        </div>
+
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="toggle-password"
+                                aria-label="Mostrar senha"
+                                aria-pressed="false"
+                            >
+
+                                Mostrar
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            name="lembrar_de_mim"
+                            id="lembrar_de_mim"
+                        >
+
+                        <span>
+
+                            Lembrar de mim
+
+                        </span>
+
+                    </label>
+
+
+
+                    <button
+                        type="submit"
+                        class="submit-button"
+                    >
+
+                        Entrar
+
+                    </button>
+
+
+                </form>
+
+
+
+                <footer class="login-footer">
+
+                    Ponto Miro • controle de jornadas e frequência
+
+                </footer>
+
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+    const togglePassword =
+        document.getElementById(
+            "toggle-password"
+        );
+
+
+    const passwordInput =
+        document.getElementById(
+            "senha"
+        );
+
+
+
+    togglePassword.addEventListener(
+        "click",
+        function () {
+
+            const hidden =
+                passwordInput.type === "password";
+
+
+            passwordInput.type =
+                hidden
+                    ? "text"
+                    : "password";
+
+
+            togglePassword.textContent =
+                hidden
+                    ? "Ocultar"
+                    : "Mostrar";
+
+
+            togglePassword.setAttribute(
+                "aria-pressed",
+                String(hidden)
+            );
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

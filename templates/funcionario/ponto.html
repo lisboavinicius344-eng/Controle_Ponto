@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Registrar ponto | Ponto Miro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_funcionario') }}"
+            class="brand"
+        >
+
+            <div
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                ☠
+            </div>
+
+
+            <div>
+
+                <p class="brand-name">
+
+                    Ponto
+
+                    <span class="accent">
+                        Miro
+                    </span>
+
+                </p>
+
+
+                <p class="brand-subtitle">
+                    Funcionário
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+
+                Olá,
+
+                <strong>
+                    {{ nome }}
+                </strong>
+
+            </span>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('logout') }}"
+            >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token }}"
+                >
+
+                <button
+                    type="submit"
+                    class="button button-danger"
+                >
+                    Sair
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Controle de jornada
+                </span>
+
+                <h1>
+                    Registro de ponto
+                </h1>
+
+                <p>
+                    Acompanhe sua jornada e registre
+                    cada etapa do seu dia.
+                </p>
+
+            </div>
+
+
+            <div class="page-actions">
+
+                <a
+                    href="{{ url_for('dashboard_funcionario') }}"
+                    class="button button-ghost"
+                >
+                    ← Voltar
+                </a>
+
+            </div>
+
+        </header>
+
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+
+            {% if mensagens %}
+
+                <div class="flash-stack">
+
+                    {% for category, message in mensagens %}
+
+                        <div class="flash flash-{{ category }}">
+
+                            {{ message }}
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ==================================================
+             RESUMO
+        ================================================== -->
+
+        <section
+            class="grid-3"
+            style="margin-bottom:18px"
+        >
+
+
+            <article class="surface stat-card">
+
+                <div class="stat-label">
+                    Carga prevista
+                </div>
+
+                <div
+                    class="stat-value stat-accent-cyan"
+                    style="font-size:28px"
+                >
+                    {{ carga_formatada }}
+                </div>
+
+                <div class="stat-note">
+                    carga prevista para hoje
+                </div>
+
+            </article>
+
+
+            <article class="surface stat-card">
+
+                <div class="stat-label">
+                    Horas trabalhadas
+                </div>
+
+                <div class="stat-value">
+                    {{ horas_trabalhadas }}
+                </div>
+
+                <div class="stat-note">
+                    tempo registrado hoje
+                </div>
+
+            </article>
+
+
+            <article class="surface stat-card">
+
+                <div class="stat-label">
+                    Saldo do dia
+                </div>
+
+                <div
+                    class="stat-value
+                    {% if saldo < 0 %}
+                        stat-accent-yellow
+                    {% else %}
+                        stat-accent-cyan
+                    {% endif %}"
+                >
+                    {{ saldo_formatado }}
+                </div>
+
+                <div class="stat-note">
+                    diferença entre carga e horas
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- ==================================================
+             REGISTRO E HISTÓRICO
+        ================================================== -->
+
+        <section
+            class="grid-2"
+            style="align-items:start"
+        >
+
+
+            <!-- ==================================================
+                 PRÓXIMA AÇÃO
+            ================================================== -->
+
+            <article class="surface">
+
+                <div class="card-content">
+
+
+                    {% if jornada %}
+
+                        <div class="kicker-row">
+
+                            <span class="kicker">
+                                Próxima ação
+                            </span>
+
+                            {% if proxima_acao != "Jornada encerrada" %}
+
+                                <span class="badge badge-cyan">
+                                    Aguardando registro
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge badge-green">
+                                    Concluído
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <h2
+                            class="card-title"
+                            style="font-size:34px"
+                        >
+                            {{ proxima_acao }}
+                        </h2>
+
+
+                        {% if proxima_acao != "Jornada encerrada" %}
+
+                            <p class="card-text">
+
+                                Clique no botão abaixo para registrar
+                                o próximo evento da sua jornada.
+
+                            </p>
+
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('registrar_ponto') }}"
+                                style="margin-top:24px"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token }}"
+                                >
+
+
+                                {% if proxima_acao == "Entrada" %}
+
+                                    <input
+                                        type="hidden"
+                                        name="tipo"
+                                        value="entrada"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="button button-primary"
+                                        style="width:100%;min-height:52px"
+                                    >
+                                        Registrar entrada →
+                                    </button>
+
+
+                                {% elif proxima_acao == "Início do intervalo" %}
+
+                                    <input
+                                        type="hidden"
+                                        name="tipo"
+                                        value="inicio_intervalo"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="button button-yellow"
+                                        style="width:100%;min-height:52px"
+                                    >
+                                        Iniciar intervalo →
+                                    </button>
+
+
+                                {% elif proxima_acao == "Fim do intervalo" %}
+
+                                    <input
+                                        type="hidden"
+                                        name="tipo"
+                                        value="fim_intervalo"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="button button-primary"
+                                        style="width:100%;min-height:52px"
+                                    >
+                                        Encerrar intervalo →
+                                    </button>
+
+
+                                {% elif proxima_acao == "Saída" %}
+
+                                    <input
+                                        type="hidden"
+                                        name="tipo"
+                                        value="saida"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="button button-yellow"
+                                        style="width:100%;min-height:52px"
+                                    >
+                                        Registrar saída →
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+
+                        {% else %}
+
+                            <p class="card-text">
+
+                                Os quatro registros da jornada
+                                de hoje já foram realizados.
+
+                            </p>
+
+                        {% endif %}
+
+
+                    {% else %}
+
+                        <div class="kicker-row">
+
+                            <span class="kicker">
+                                Jornada
+                            </span>
+
+                            <span class="badge badge-muted">
+                                Indisponível
+                            </span>
+
+                        </div>
+
+
+                        <h2
+                            class="card-title"
+                            style="font-size:34px"
+                        >
+                            Jornada indisponível
+                        </h2>
+
+
+                        <p class="card-text">
+
+                            Sua conta não possui uma jornada ativa
+                            válida para hoje. O registro de ponto
+                            não está disponível.
+
+                        </p>
+
+                    {% endif %}
+
+
+                </div>
+
+            </article>
+
+
+            <!-- ==================================================
+                 REGISTROS DE HOJE
+            ================================================== -->
+
+            <article class="surface">
+
+                <div class="card-content">
+
+
+                    <div class="kicker-row">
+
+                        <span class="kicker">
+                            Hoje
+                        </span>
+
+                        <span class="badge badge-muted">
+                            Registros
+                        </span>
+
+                    </div>
+
+
+                    <h2 class="card-title">
+                        Registros de hoje
+                    </h2>
+
+
+                    {% if registros %}
+
+
+                        <div class="data-table-wrap">
+
+                            <table class="data-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Tipo
+                                        </th>
+
+                                        <th>
+                                            Horário
+                                        </th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody>
+
+                                    {% for registro in registros %}
+
+                                        <tr>
+
+                                            <td>
+
+                                                <strong>
+                                                    {{ registro.descricao }}
+                                                </strong>
+
+                                            </td>
+
+
+                                            <td>
+
+                                                {{
+                                                    registro.registrado_em.strftime(
+                                                        '%H:%M:%S'
+                                                    )
+                                                }}
+
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                    {% else %}
+
+
+                        <div class="empty-state">
+
+                            <strong>
+                                Nenhum registro realizado hoje.
+                            </strong>
+
+                            Sua jornada ainda não possui
+                            marcações.
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- ==================================================
+             JORNADA DE HOJE
+        ================================================== -->
+
+        <section
+            class="surface"
+            style="margin-top:18px"
+        >
+
+            <div class="card-content">
+
+
+                <div class="kicker-row">
+
+                    <span class="kicker">
+                        Jornada de hoje
+                    </span>
+
+                    {% if jornada %}
+
+                        <span class="badge badge-cyan">
+                            {{ jornada.nome }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <h2 class="card-title">
+                    Minha jornada hoje
+                </h2>
+
+
+                {% if jornada %}
+
+
+                    <div class="metric-inline">
+
+
+                        <div class="metric-chip">
+
+                            Entrada prevista:
+
+                            <strong>
+                                {{ jornada.hora_entrada }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metric-chip">
+
+                            Início do intervalo:
+
+                            <strong>
+                                {{ jornada.inicio_intervalo or "-" }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metric-chip">
+
+                            Fim do intervalo:
+
+                            <strong>
+                                {{ jornada.fim_intervalo or "-" }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="metric-chip">
+
+                            Saída prevista:
+
+                            <strong>
+                                {{ jornada.hora_saida }}
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                {% else %}
+
+
+                    <div class="empty-state">
+
+                        <strong>
+                            Nenhuma jornada encontrada.
+                        </strong>
+
+                        Sua conta ainda não possui uma jornada
+                        ativa válida para hoje.
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+        </section>
+
+
+        <p class="footer-note">
+            IDEIAS • PLAY • FURTHER
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

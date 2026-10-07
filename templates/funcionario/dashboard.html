@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Ponto Miro | Funcionário
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<div class="site-shell">
+
+
+    <header class="topbar">
+
+        <a
+            href="{{ url_for('dashboard_funcionario') }}"
+            class="brand"
+        >
+
+            <div
+                class="brand-mark"
+                aria-hidden="true"
+            >
+                ☠
+            </div>
+
+            <div>
+
+                <p class="brand-name">
+
+                    Ponto
+                    <span class="accent">
+                        Miro
+                    </span>
+
+                </p>
+
+                <p class="brand-subtitle">
+                    Funcionário
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <div class="user-area">
+
+            <span class="user-greeting">
+
+                Olá,
+                <strong>
+                    {{ nome }}
+                </strong>
+
+            </span>
+
+
+            <form
+    method="POST"
+    action="{{ url_for('logout') }}"
+>
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token }}"
+    >
+
+    <button
+        type="submit"
+        class="button button-danger"
+    >
+        Sair
+    </button>
+</form>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+
+        <header class="page-header">
+
+            <div class="page-header-copy">
+
+                <span class="eyebrow">
+                    Painel do funcionário
+                </span>
+
+                <h1>
+                    Seu dia começa aqui.
+                </h1>
+
+                <p>
+                    Registre seu ponto, acompanhe sua jornada
+                    e mantenha suas justificativas organizadas.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <section class="grid-3">
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span class="eyebrow">
+                        01
+                    </span>
+
+                    <h2 class="card-title">
+                        Registrar ponto
+                    </h2>
+
+                    <p class="card-text">
+                        Registre entrada, intervalo,
+                        retorno e saída de forma rápida.
+                    </p>
+
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('ponto') }}"
+                            class="card-button primary"
+                        >
+                            Registrar ponto →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span
+                        class="eyebrow"
+                        style="color:var(--pm-yellow)"
+                    >
+                        02
+                    </span>
+
+                    <h2 class="card-title">
+                        Minha jornada
+                    </h2>
+
+                    <p class="card-text">
+                        Consulte a carga diária e os horários
+                        previstos para cada dia.
+                    </p>
+
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('minha_jornada') }}"
+                            class="card-button button-yellow"
+                        >
+                            Ver jornada →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <article class="card">
+
+                <div class="card-content">
+
+                    <span class="eyebrow">
+                        03
+                    </span>
+
+                    <h2 class="card-title">
+                        Justificativas
+                    </h2>
+
+                    <p class="card-text">
+                        Envie uma justificativa e acompanhe
+                        a análise feita pelo responsável.
+                    </p>
+
+
+                    <div class="card-action">
+
+                        <a
+                            href="{{ url_for('justificativas') }}"
+                            class="card-button primary"
+                        >
+                            Minhas justificativas →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+        </section>
+
+
+        <p class="footer-note">
+            IDEIAS • PLAY • FURTHER
+        </p>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

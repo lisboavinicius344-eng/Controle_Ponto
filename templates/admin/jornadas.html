@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Ponto Miro - Jornadas</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #0a0d12;
+
+            color: #ffffff;
+
+            min-height: 100vh;
+
+            padding: 30px;
+        }
+
+        .container {
+
+            width: 100%;
+
+            max-width: 1180px;
+
+            margin: 0 auto;
+        }
+
+        /* ==================================================
+           CABEÇALHO
+        ================================================== */
+
+        .header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding-bottom: 20px;
+
+            margin-bottom: 28px;
+
+            border-bottom:
+                1px solid
+                rgba(0, 240, 229, 0.20);
+        }
+
+        .header h1 {
+
+            color: #ffffff;
+
+            font-size: 28px;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+        }
+
+        .header p {
+
+            color: #7f8996;
+
+            font-size: 13px;
+        }
+
+        .header-actions {
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            justify-content: flex-end;
+        }
+
+        .header-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 40px;
+
+            padding: 0 15px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            transition: 0.2s ease;
+
+            white-space: nowrap;
+        }
+
+        .button-primary {
+
+            background: #00F0E5;
+
+            color: #000000;
+
+            border:
+                1px solid
+                #00F0E5;
+        }
+
+        .button-primary:hover {
+
+            box-shadow:
+                0 0 16px
+                rgba(0, 240, 229, 0.20);
+        }
+
+        .button-outline {
+
+            background: transparent;
+
+            color: #00F0E5;
+
+            border:
+                1px solid
+                #00F0E5;
+        }
+
+        .button-outline:hover {
+
+            background: #00F0E5;
+
+            color: #000000;
+        }
+
+        /* ==================================================
+           MENSAGENS
+        ================================================== */
+
+        .message {
+
+            padding: 12px 15px;
+
+            border-radius: 8px;
+
+            margin-bottom: 18px;
+
+            font-size: 13px;
+
+            border: 1px solid;
+        }
+
+        .message.success {
+
+            color: #00F0E5;
+
+            background:
+                rgba(0, 240, 229, 0.07);
+
+            border-color:
+                rgba(0, 240, 229, 0.25);
+        }
+
+        .message.danger {
+
+            color: #ff7b7b;
+
+            background:
+                rgba(255, 80, 80, 0.07);
+
+            border-color:
+                rgba(255, 80, 80, 0.25);
+        }
+
+        .message.warning {
+
+            color: #FFD800;
+
+            background:
+                rgba(255, 216, 0, 0.07);
+
+            border-color:
+                rgba(255, 216, 0, 0.25);
+        }
+
+        .message.info {
+
+            color: #7fdcff;
+
+            background:
+                rgba(60, 180, 255, 0.07);
+
+            border-color:
+                rgba(60, 180, 255, 0.25);
+        }
+
+        /* ==================================================
+           SEÇÃO
+        ================================================== */
+
+        .section {
+
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+
+            color: #00F0E5;
+
+            font-size: 19px;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .section-description {
+
+            color: #7f8996;
+
+            font-size: 12px;
+
+            margin-bottom: 16px;
+        }
+
+        /* ==================================================
+           CARD
+        ================================================== */
+
+        .card {
+
+            background: #11151c;
+
+            border:
+                1px solid
+                #252c36;
+
+            border-radius: 14px;
+
+            padding: 22px;
+
+            margin-bottom: 14px;
+        }
+
+        /* ==================================================
+           FORMULÁRIO NOVA JORNADA
+        ================================================== */
+
+        .journey-form {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 18px;
+        }
+
+        .form-top {
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr
+                1.5fr
+                0.7fr;
+
+            gap: 12px;
+        }
+
+        .field {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .field label {
+
+            color: #b7bec8;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .field input {
+
+            width: 100%;
+
+            height: 40px;
+
+            padding: 0 11px;
+
+            background: #0b0f14;
+
+            color: #ffffff;
+
+            border:
+                1px solid
+                #2b333e;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            font-size: 12px;
+        }
+
+        .field input:focus {
+
+            border-color: #00F0E5;
+        }
+
+        /* ==================================================
+           DIAS
+        ================================================== */
+
+        .days-title {
+
+            color: #aeb6c0;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            margin-bottom: 10px;
+        }
+
+        .days {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 7px;
+        }
+
+        .day {
+
+            display: grid;
+
+            grid-template-columns:
+                35px
+                1fr
+                110px
+                110px
+                110px
+                110px;
+
+            gap: 8px;
+
+            align-items: center;
+
+            padding: 9px;
+
+            background: #0c1016;
+
+            border:
+                1px solid
+                #242c36;
+
+            border-radius: 8px;
+        }
+
+        .day-check {
+
+            display: flex;
+
+            justify-content: center;
+        }
+
+        .day-check input {
+
+            width: 15px;
+
+            height: 15px;
+
+            accent-color: #00F0E5;
+
+            cursor: pointer;
+        }
+
+        .day-name {
+
+            color: #ffffff;
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+        .day input[type="time"] {
+
+            width: 100%;
+
+            height: 34px;
+
+            padding: 0 7px;
+
+            background: #080c11;
+
+            color: #ffffff;
+
+            border:
+                1px solid
+                #2b333e;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            outline: none;
+        }
+
+        .day input[type="time"]:focus {
+
+            border-color: #00F0E5;
+        }
+
+        .day-header {
+
+            display: grid;
+
+            grid-template-columns:
+                35px
+                1fr
+                110px
+                110px
+                110px
+                110px;
+
+            gap: 8px;
+
+            padding: 0 9px 5px;
+
+            color: #69737f;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+        }
+
+        .form-footer {
+
+            display: flex;
+
+            justify-content: flex-end;
+        }
+
+        .save-button {
+
+            height: 40px;
+
+            padding: 0 18px;
+
+            background: #00F0E5;
+
+            border:
+                1px solid
+                #00F0E5;
+
+            border-radius: 8px;
+
+            color: #000000;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+
+            box-shadow:
+                0 0 16px
+                rgba(0, 240, 229, 0.20);
+        }
+
+        /* ==================================================
+           LISTA DE JORNADAS
+        ================================================== */
+
+        .journeys {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+        }
+
+        .journey-card {
+
+            background: #11151c;
+
+            border:
+                1px solid
+                #252c36;
+
+            border-radius: 14px;
+
+            padding: 18px;
+
+            transition: 0.2s ease;
+        }
+
+        .journey-card:hover {
+
+            border-color:
+                rgba(0, 240, 229, 0.20);
+        }
+
+        .journey-main {
+
+            display: grid;
+
+            grid-template-columns:
+                1.4fr
+                0.8fr
+                0.9fr
+                auto;
+
+            gap: 20px;
+
+            align-items: center;
+        }
+
+        .journey-name {
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+        }
+
+        .journey-description {
+
+            color: #737d89;
+
+            font-size: 11px;
+
+            line-height: 1.45;
+        }
+
+        .journey-load-label {
+
+            color: #69737f;
+
+            font-size: 10px;
+
+            margin-bottom: 4px;
+
+            text-transform: uppercase;
+
+            font-weight: 700;
+        }
+
+        .journey-load {
+
+            color: #ffffff;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+        .journey-status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            width: fit-content;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .active {
+
+            color: #00F0E5;
+
+            background:
+                rgba(0, 240, 229, 0.07);
+
+            border:
+                1px solid
+                rgba(0, 240, 229, 0.20);
+        }
+
+        .inactive {
+
+            color: #8b949f;
+
+            background:
+                rgba(139, 148, 159, 0.07);
+
+            border:
+                1px solid
+                rgba(139, 148, 159, 0.18);
+        }
+
+        /* ==================================================
+           AÇÕES
+        ================================================== */
+
+        .journey-actions {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            align-items: center;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+
+            min-height: 35px;
+
+            padding: 0 11px;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            transition: 0.2s ease;
+        }
+
+        .link-button {
+
+            color: #00F0E5;
+
+            border:
+                1px solid
+                #00F0E5;
+
+            background: transparent;
+        }
+
+        .link-button:hover {
+
+            background: #00F0E5;
+
+            color: #000000;
+        }
+
+        .toggle-button {
+
+            color: #FFD800;
+
+            border:
+                1px solid
+                #FFD800;
+
+            background: transparent;
+        }
+
+        .toggle-button:hover {
+
+            background: #FFD800;
+
+            color: #000000;
+        }
+
+        .duplicate-button {
+
+            color: #ffffff;
+
+            border:
+                1px solid
+                #596270;
+
+            background: transparent;
+        }
+
+        .duplicate-button:hover {
+
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        /* ==================================================
+           DUPLICAR
+        ================================================== */
+
+        .duplicate-box {
+
+            margin-top: 16px;
+
+            padding-top: 16px;
+
+            border-top:
+                1px solid
+                #202731;
+        }
+
+        .duplicate-form {
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr
+                1.5fr
+                auto;
+
+            gap: 8px;
+
+            align-items: end;
+        }
+
+        .duplicate-form label {
+
+            display: block;
+
+            color: #69737f;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            margin-bottom: 6px;
+        }
+
+        .duplicate-form input {
+
+            width: 100%;
+
+            height: 36px;
+
+            padding: 0 9px;
+
+            background: #080c11;
+
+            color: #ffffff;
+
+            border:
+                1px solid
+                #2b333e;
+
+            border-radius: 7px;
+
+            outline: none;
+
+            font-size: 11px;
+        }
+
+        .duplicate-form input:focus {
+
+            border-color: #00F0E5;
+        }
+
+        .duplicate-submit {
+
+            height: 36px;
+
+            padding: 0 12px;
+
+            border:
+                1px solid
+                #ffffff;
+
+            border-radius: 7px;
+
+            background: transparent;
+
+            color: #ffffff;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+        }
+
+        .duplicate-submit:hover {
+
+            background: #ffffff;
+
+            color: #000000;
+        }
+
+        /* ==================================================
+           VAZIO
+        ================================================== */
+
+        .empty {
+
+            background: #11151c;
+
+            border:
+                1px solid
+                #252c36;
+
+            border-radius: 14px;
+
+            padding: 40px;
+
+            text-align: center;
+
+            color: #737d89;
+
+            font-size: 13px;
+        }
+
+        /* ==================================================
+           RESPONSIVO
+        ================================================== */
+
+        @media (max-width: 1000px) {
+
+            .form-top {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .day {
+
+                grid-template-columns:
+                    35px
+                    1fr
+                    1fr
+                    1fr;
+            }
+
+            .day input:nth-of-type(3),
+            .day input:nth-of-type(4) {
+
+                display: none;
+            }
+
+            .day-header {
+
+                display: none;
+            }
+
+            .journey-main {
+
+                grid-template-columns:
+                    1fr
+                    1fr;
+            }
+
+            .journey-actions {
+
+                justify-content: flex-start;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            body {
+
+                padding: 18px;
+            }
+
+            .header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+            }
+
+            .header-actions {
+
+                justify-content: flex-start;
+            }
+
+            .form-top {
+
+                grid-template-columns: 1fr;
+            }
+
+            .day {
+
+                grid-template-columns:
+                    30px
+                    1fr;
+            }
+
+            .day input[type="time"] {
+
+                grid-column: 2;
+            }
+
+            .journey-main {
+
+                grid-template-columns: 1fr;
+            }
+
+            .duplicate-form {
+
+                grid-template-columns: 1fr;
+            }
+
+            .duplicate-submit {
+
+                width: 100%;
+            }
+
+        }
+        .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 48px;
+    padding: 0 22px;
+
+    border: 1px solid #303844;
+    border-radius: 10px;
+
+    background: #10151c;
+    color: #b8c2cf !important;
+
+    text-decoration: none !important;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: #171d25;
+    border-color: #46515f;
+    color: #ffffff !important;
+}
+
+.btn-secondary:hover {
+    background: rgba(0, 240, 229, 0.08);
+}
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="container">
+
+
+        <!-- ==================================================
+             CABEÇALHO
+        ================================================== -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+                    Jornadas
+                </h1>
+
+                <p>
+                    Configure as jornadas e os horários dos funcionários.
+                </p>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <a
+                    href="{{ url_for('vinculos_jornada_admin') }}"
+                    class="header-button button-primary"
+                >
+                    Vincular funcionário
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================================================
+             MENSAGENS
+        ================================================== -->
+
+        {% with messages = get_flashed_messages(
+            with_categories=true
+        ) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- ==================================================
+             NOVA JORNADA
+        ================================================== -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Nova jornada
+            </h2>
+
+            <p class="section-description">
+                Crie uma jornada definindo a carga diária e os horários.
+            </p>
+
+
+            <div class="card">
+
+                <form
+                    method="POST"
+                    action="{{ url_for('criar_jornada_admin') }}"
+                    class="journey-form"
+                >
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token }}"
+                >
+
+                    <!-- DADOS -->
+
+                    <div class="form-top">
+
+                        <div class="field">
+
+                            <label for="nome">
+                                Nome
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                placeholder="Ex.: Jornada administrativa"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="descricao">
+                                Descrição
+                            </label>
+
+                            <input
+                                type="text"
+                                id="descricao"
+                                name="descricao"
+                                placeholder="Descrição da jornada"
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label for="carga_diaria">
+                                Carga diária (horas)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="carga_diaria"
+                                name="carga_diaria"
+                                min="0.5"
+                                max="24"
+                                step="0.5"
+                                placeholder="8"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DIAS -->
+
+                    <div>
+
+                        <div class="days-title">
+                            Dias e horários
+                        </div>
+
+
+                        <div class="day-header">
+
+                            <span></span>
+
+                            <span>Dia</span>
+
+                            <span>Entrada</span>
+
+                            <span>Início intervalo</span>
+
+                            <span>Fim intervalo</span>
+
+                            <span>Saída</span>
+
+                        </div>
+
+
+                        <div class="days">
+
+
+                            <!-- SEGUNDA -->
+
+                            <div class="day">
+
+                                <div class="day-check">
+
+                                    <input
+                                        type="checkbox"
+                                        name="ativo_1"
+                                        value="1"
+                                        checked
+                                    >
+
+                                </div>
+
+                                <span class="day-name">
+                                    Segunda-feira
+                                </span>
+
+                                <input
+                                    type="time"
+                                    name="entrada_1"
+                                    value="08:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="inicio_intervalo_1"
+                                    value="12:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="fim_intervalo_1"
+                                    value="14:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="saida_1"
+                                    value="18:00"
+                                >
+
+                            </div>
+
+
+                            <!-- TERÇA -->
+
+                            <div class="day">
+
+                                <div class="day-check">
+
+                                    <input
+                                        type="checkbox"
+                                        name="ativo_2"
+                                        value="1"
+                                        checked
+                                    >
+
+                                </div>
+
+                                <span class="day-name">
+                                    Terça-feira
+                                </span>
+
+                                <input
+                                    type="time"
+                                    name="entrada_2"
+                                    value="08:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="inicio_intervalo_2"
+                                    value="12:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="fim_intervalo_2"
+                                    value="14:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="saida_2"
+                                    value="18:00"
+                                >
+
+                            </div>
+
+
+                            <!-- QUARTA -->
+
+                            <div class="day">
+
+                                <div class="day-check">
+
+                                    <input
+                                        type="checkbox"
+                                        name="ativo_3"
+                                        value="1"
+                                        checked
+                                    >
+
+                                </div>
+
+                                <span class="day-name">
+                                    Quarta-feira
+                                </span>
+
+                                <input
+                                    type="time"
+                                    name="entrada_3"
+                                    value="08:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="inicio_intervalo_3"
+                                    value="12:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="fim_intervalo_3"
+                                    value="14:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="saida_3"
+                                    value="18:00"
+                                >
+
+                            </div>
+
+
+                            <!-- QUINTA -->
+
+                            <div class="day">
+
+                                <div class="day-check">
+
+                                    <input
+                                        type="checkbox"
+                                        name="ativo_4"
+                                        value="1"
+                                        checked
+                                    >
+
+                                </div>
+
+                                <span class="day-name">
+                                    Quinta-feira
+                                </span>
+
+                                <input
+                                    type="time"
+                                    name="entrada_4"
+                                    value="08:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="inicio_intervalo_4"
+                                    value="12:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="fim_intervalo_4"
+                                    value="14:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="saida_4"
+                                    value="18:00"
+                                >
+
+                            </div>
+
+
+                            <!-- SEXTA -->
+
+                            <div class="day">
+
+                                <div class="day-check">
+
+                                    <input
+                                        type="checkbox"
+                                        name="ativo_5"
+                                        value="1"
+                                        checked
+                                    >
+
+                                </div>
+
+                                <span class="day-name">
+                                    Sexta-feira
+                                </span>
+
+                                <input
+                                    type="time"
+                                    name="entrada_5"
+                                    value="08:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="inicio_intervalo_5"
+                                    value="12:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="fim_intervalo_5"
+                                    value="14:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="saida_5"
+                                    value="18:00"
+                                >
+
+                            </div>
+
+
+                            <!-- SÁBADO -->
+
+                            <div class="day">
+
+                                <div class="day-check">
+
+                                    <input
+                                        type="checkbox"
+                                        name="ativo_6"
+                                        value="1"
+                                    >
+
+                                </div>
+
+                                <span class="day-name">
+                                    Sábado
+                                </span>
+
+                                <input
+                                    type="time"
+                                    name="entrada_6"
+                                    value="08:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="inicio_intervalo_6"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="fim_intervalo_6"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="saida_6"
+                                    value="12:00"
+                                >
+
+                            </div>
+
+
+                            <!-- DOMINGO -->
+
+                            <div class="day">
+
+                                <div class="day-check">
+
+                                    <input
+                                        type="checkbox"
+                                        name="ativo_7"
+                                        value="1"
+                                    >
+
+                                </div>
+
+                                <span class="day-name">
+                                    Domingo
+                                </span>
+
+                                <input
+                                    type="time"
+                                    name="entrada_7"
+                                    value="08:00"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="inicio_intervalo_7"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="fim_intervalo_7"
+                                >
+
+                                <input
+                                    type="time"
+                                    name="saida_7"
+                                    value="12:00"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SALVAR -->
+
+                    <div class="form-footer">
+                       <a
+                        href="{{ url_for('dashboard_admin') }}"
+                        class="btn-secondary"
+                        >
+                            Voltar
+                        </a>
+                        <button
+                            type="submit"
+                            class="save-button"
+                        >
+                            Criar jornada
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================================================
+             JORNADAS EXISTENTES
+        ================================================== -->
+
+        <section class="section">
+
+            <h2 class="section-title">
+                Jornadas cadastradas
+            </h2>
+
+            <p class="section-description">
+                Consulte, duplique e altere o status das jornadas.
+            </p>
+
+
+            {% if jornadas %}
+
+                <div class="journeys">
+
+
+                    {% for jornada in jornadas %}
+
+                        <article class="journey-card">
+
+
+                            <div class="journey-main">
+
+
+                                <!-- NOME -->
+
+                                <div>
+
+                                    <div class="journey-name">
+                                        {{ jornada.nome }}
+                                    </div>
+
+                                    {% if jornada.descricao %}
+
+                                        <div class="journey-description">
+                                            {{ jornada.descricao }}
+                                        </div>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- CARGA -->
+
+                                <div>
+
+                                    <div class="journey-load-label">
+                                        Carga diária
+                                    </div>
+
+                                    <div class="journey-load">
+                                        {{ jornada.carga_formatada }}
+                                    </div>
+
+                                </div>
+
+
+                                <!-- STATUS -->
+
+                                <div>
+
+                                    {% if jornada.ativo %}
+
+                                        <span class="journey-status active">
+                                            Ativa
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="journey-status inactive">
+                                            Inativa
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
+
+                                <!-- AÇÕES -->
+
+                                <div class="journey-actions">
+
+
+                                    <a
+                                        href="{{ url_for('vinculos_jornada_admin') }}"
+                                        class="action-button link-button"
+                                    >
+                                        Vincular
+                                    </a>
+
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'alternar_jornada',
+                                            jornada_id=jornada.id
+                                        ) }}"
+                                        {% if jornada.ativo %}
+                                        onsubmit="return confirm('Tem certeza que deseja desativar esta jornada?\n\nA jornada deixará de estar disponível para uso até ser reativada.');"
+                                        {% endif %}
+                                    >
+                                    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token }}"
+    >
+
+                                        <button
+                                            type="submit"
+                                            class="action-button toggle-button"
+                                        >
+
+                                            {% if jornada.ativo %}
+                                                Desativar
+                                            {% else %}
+                                                Ativar
+                                            {% endif %}
+
+                                        </button>
+
+                                    </form>
+
+
+                                    <button
+                                        type="button"
+                                        class="action-button duplicate-button"
+                                        onclick="toggleDuplicar('{{ jornada.id }}')"
+                                    >
+                                        Duplicar
+                                    </button>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <!-- ==================================================
+                                 DUPLICAR
+                            ================================================== -->
+
+                            <div
+                                id="duplicar-{{ jornada.id }}"
+                                class="duplicate-box"
+                                style="display: none;"
+                            >
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'duplicar_jornada_admin',
+                                        jornada_id=jornada.id
+                                    ) }}"
+                                    class="duplicate-form"
+                                >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token }}"
+                                >
+
+
+                                    <div>
+
+                                        <label for="novo_nome_{{ jornada.id }}">
+                                            Novo nome
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="novo_nome_{{ jornada.id }}"
+                                            name="novo_nome"
+                                            placeholder="Nome da nova jornada"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div>
+
+                                        <label for="nova_descricao_{{ jornada.id }}">
+                                            Descrição
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="nova_descricao_{{ jornada.id }}"
+                                            name="nova_descricao"
+                                            placeholder="Descrição opcional"
+                                        >
+
+                                    </div>
+
+
+                                    <button
+                                        type="submit"
+                                        class="duplicate-submit"
+                                    >
+                                        Criar cópia
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+
+                        </article>
+
+                    {% endfor %}
+
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    Nenhuma jornada cadastrada.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+    </main>
+
+
+    <script>
+
+        function toggleDuplicar(id) {
+
+            const elemento =
+                document.getElementById(
+                    "duplicar-" + id
+                );
+
+            if (
+                elemento.style.display === "none"
+                || elemento.style.display === ""
+            ) {
+
+                elemento.style.display = "block";
+
+            } else {
+
+                elemento.style.display = "none";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
