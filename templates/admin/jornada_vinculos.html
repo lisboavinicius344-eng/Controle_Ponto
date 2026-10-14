@@ -96,15 +96,13 @@
 
             padding: 10px 17px;
 
-            border:
-                1px solid
-                #00F0E5;
+            border: 1px solid #FFD800;
 
             border-radius: 8px;
 
-            color: #00F0E5;
+            color: #FFD800;
 
-            background: transparent;
+            background: rgba(255, 216, 0, 0.06);
 
             text-decoration: none;
 
@@ -113,11 +111,14 @@
             font-weight: 700;
 
             transition: 0.2s ease;
+
+            margin-bottom: 16px;
+
         }
 
         .back-button:hover {
 
-            background: #00F0E5;
+            background: #FFD800;
 
             color: #000000;
         }
@@ -776,27 +777,27 @@
              CABEÇALHO
         ================================================== -->
 
+        <a
+            href="{{ url_for('admin_jornadas.jornadas_admin') }}"
+            class="back-button"
+        >
+            ← Voltar
+        </a>
+
         <header class="header">
 
             <div>
 
                 <h1>
-                    Jornadas dos funcionários
+                    Jornadas dos estagiários
                 </h1>
 
                 <p>
-                    Gerencie as jornadas vinculadas aos funcionários.
+                    Gerencie as jornadas vinculadas aos estagiários.
                 </p>
 
             </div>
 
-
-            <a
-                href="{{ url_for('admin_jornadas.jornadas_admin') }}"
-                class="back-button"
-            >
-                Voltar
-            </a>
 
         </header>
 
@@ -835,7 +836,7 @@
             </h2>
 
             <p class="section-description">
-                Vincule uma jornada a um funcionário.
+                Vincule uma jornada a um estagiário.
             </p>
 
 
@@ -857,7 +858,7 @@
                         <div class="field">
 
                             <label for="usuario_id">
-                                Funcionário
+                                Estagiário
                             </label>
 
                             <select
@@ -984,7 +985,7 @@
             </h2>
 
             <p class="section-description">
-                Consulte e gerencie os vínculos dos funcionários.
+                Consulte e gerencie os vínculos dos estagiários.
             </p>
 
 
@@ -1192,7 +1193,7 @@
                                             ) }}"
                                             class="action-form"
                                             onsubmit="return confirm(
-                                                'Deseja alterar a jornada deste funcionário?'
+                                                'Deseja alterar a jornada deste estagiário?'
                                             );"
                                         >
                                         <input

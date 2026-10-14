@@ -21,7 +21,7 @@ def pagina_nao_encontrada(
         if tipo == "funcionario":
 
             return redirect(
-                url_for("funcionario.dashboard_funcionario"
+                url_for("estagiario.dashboard_estagiario"
                 )
             )
 

@@ -30,7 +30,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('funcionario.dashboard_funcionario') }}"
+            href="{{ url_for('estagiario.dashboard_estagiario') }}"
             class="brand"
         >
 
@@ -53,7 +53,7 @@
                 </p>
 
                 <p class="brand-subtitle">
-                    Funcionário
+                    Estagiário
                 </p>
 
             </div>
@@ -98,6 +98,17 @@
     <main class="container">
 
 
+        <div class="back-row">
+
+            <a
+                href="{{ url_for('estagiario.dashboard_estagiario') }}"
+                class="button button-volver"
+            >
+                ← Voltar
+            </a>
+
+        </div>
+
         <header class="page-header">
 
             <div class="page-header-copy">
@@ -118,16 +129,6 @@
             </div>
 
 
-            <div class="page-actions">
-
-                <a
-                    href="{{ url_for('estagiario.dashboard_estagiario') }}"
-                    class="button button-volver"
-                >
-                    ← Voltar
-                </a>
-
-            </div>
 
         </header>
 

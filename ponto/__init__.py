@@ -50,7 +50,7 @@ def create_app():
     )
 
     from ponto.routes.auth import bp as bp_auth
-    from ponto.routes.funcionario import bp as bp_funcionario
+    from ponto.routes.estagiario import bp as bp_estagiario
     from ponto.routes.responsavel import bp as bp_responsavel
     from ponto.routes.admin_usuarios import bp as bp_admin_usuarios
     from ponto.routes.admin_jornadas import bp as bp_admin_jornadas
@@ -65,7 +65,7 @@ def create_app():
 
     for blueprint in (
         bp_auth,
-        bp_funcionario,
+        bp_estagiario,
         bp_responsavel,
         bp_admin_usuarios,
         bp_admin_jornadas,

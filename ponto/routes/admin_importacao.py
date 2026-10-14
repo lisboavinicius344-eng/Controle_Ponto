@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rotas de importacao de funcionarios."""
+"""Rotas de importacao de estagiarios."""
 
 
 from flask import Blueprint
@@ -18,7 +18,7 @@ bp = Blueprint("admin_importacao", __name__)
 @login_required
 @role_required("admin")
 @csrf_protected
-def importar_funcionarios_admin():
+def importar_estagiarios_admin():
 
     if request.method == "GET":
 
@@ -48,7 +48,7 @@ def importar_funcionarios_admin():
                 erros_globais = []
 
             return render_template(
-                "admin/importar_funcionarios.html",
+                "admin/importar_estagiarios.html",
                 nome=session["usuario_nome"],
                 linhas=linhas,
                 validas=validas,
@@ -59,7 +59,7 @@ def importar_funcionarios_admin():
             )
 
         return render_template(
-            "admin/importar_funcionarios.html",
+            "admin/importar_estagiarios.html",
             nome=session["usuario_nome"],
             linhas=[],
             validas=0,
@@ -93,7 +93,7 @@ def importar_funcionarios_admin():
         )
 
         return render_template(
-            "admin/importar_funcionarios.html",
+            "admin/importar_estagiarios.html",
             nome=session["usuario_nome"],
             linhas=linhas,
             validas=validas,
@@ -113,7 +113,7 @@ def importar_funcionarios_admin():
         )
 
         return redirect(
-            url_for("admin_importacao.importar_funcionarios_admin"
+            url_for("admin_importacao.importar_estagiarios_admin"
             )
         )
 
@@ -125,7 +125,7 @@ def importar_funcionarios_admin():
 @login_required
 @role_required("admin")
 @csrf_protected
-def confirmar_importacao_funcionarios():
+def confirmar_importacao_estagiarios():
 
     caminho = carregar_previa_importacao()
 
@@ -138,7 +138,7 @@ def confirmar_importacao_funcionarios():
         )
 
         return redirect(
-            url_for("admin_importacao.importar_funcionarios_admin"
+            url_for("admin_importacao.importar_estagiarios_admin"
             )
         )
 
@@ -160,7 +160,7 @@ def confirmar_importacao_funcionarios():
         if invalidas > 0:
 
             return render_template(
-                "admin/importar_funcionarios.html",
+                "admin/importar_estagiarios.html",
                 nome=session["usuario_nome"],
                 linhas=linhas,
                 validas=validas,
@@ -188,12 +188,12 @@ def confirmar_importacao_funcionarios():
             )
 
             return redirect(
-                url_for("admin_importacao.importar_funcionarios_admin"
+                url_for("admin_importacao.importar_estagiarios_admin"
                 )
             )
 
         return render_template(
-            "admin/importar_funcionarios.html",
+            "admin/importar_estagiarios.html",
             nome=session["usuario_nome"],
             linhas=[],
             validas=0,
@@ -222,7 +222,7 @@ def confirmar_importacao_funcionarios():
         )
 
         return redirect(
-            url_for("admin_importacao.importar_funcionarios_admin"
+            url_for("admin_importacao.importar_estagiarios_admin"
             )
         )
 
@@ -234,7 +234,7 @@ def confirmar_importacao_funcionarios():
 @login_required
 @role_required("admin")
 @csrf_protected
-def cancelar_importacao_funcionarios():
+def cancelar_importacao_estagiarios():
 
     limpar_previa_importacao()
 
@@ -244,7 +244,7 @@ def cancelar_importacao_funcionarios():
     )
 
     return redirect(
-        url_for("admin_importacao.importar_funcionarios_admin"
+        url_for("admin_importacao.importar_estagiarios_admin"
         )
     )
 
@@ -254,7 +254,7 @@ def cancelar_importacao_funcionarios():
 )
 @login_required
 @role_required("admin")
-def modelo_importacao_funcionarios():
+def modelo_importacao_estagiarios():
 
     arquivo = io.StringIO()
 
@@ -293,6 +293,6 @@ def modelo_importacao_funcionarios():
         mimetype="text/csv; charset=utf-8",
         headers={
             "Content-Disposition":
-                "attachment; filename=modelo_funcionarios.csv"
+                "attachment; filename=modelo_estagiarios.csv"
         }
     )

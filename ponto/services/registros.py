@@ -215,7 +215,7 @@ def obter_registros_funcionario_responsavel(
 
         print(
             "Erro ao buscar registros "
-            "do funcionário para o responsável: "
+            "do estagiário para o responsável: "
             f"{erro}"
         )
 

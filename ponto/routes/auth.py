@@ -30,7 +30,7 @@ def index():
         if tipo == "funcionario":
 
             return redirect(
-                url_for("funcionario.dashboard_funcionario"
+                url_for("estagiario.dashboard_estagiario"
                 )
             )
 
@@ -311,7 +311,7 @@ def login():
             if usuario["tipo"] == "funcionario":
 
                 return redirect(
-                    url_for("funcionario.dashboard_funcionario"
+                    url_for("estagiario.dashboard_estagiario"
                     )
                 )
 
@@ -820,7 +820,7 @@ def dashboard():
     if tipo == "funcionario":
 
         return redirect(
-            url_for("funcionario.dashboard_funcionario"
+            url_for("estagiario.dashboard_estagiario"
             )
         )
 

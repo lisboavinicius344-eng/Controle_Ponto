@@ -85,7 +85,7 @@ def criar_vinculo_jornada_admin():
     ):
 
         flash(
-            "Preencha funcionário, jornada e data de início.",
+            "Preencha estagiário, jornada e data de início.",
             "danger"
         )
 

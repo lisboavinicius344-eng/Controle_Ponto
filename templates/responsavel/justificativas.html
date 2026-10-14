@@ -87,6 +87,17 @@
     <main class="container">
 
 
+        <div class="back-row">
+
+            <a
+                href="{{ url_for('responsavel.dashboard_responsavel') }}"
+                class="button button-volver"
+            >
+                ← Voltar
+            </a>
+
+        </div>
+
         <header class="page-header">
 
             <div class="page-header-copy">
@@ -96,27 +107,17 @@
                 </span>
 
                 <h1>
-                    Justificativas dos funcionários
+                    Justificativas dos estagiários
                 </h1>
 
                 <p>
                     Analise as justificativas enviadas pelos
-                    funcionários vinculados a você.
+                    estagiários vinculados a você.
                 </p>
 
             </div>
 
 
-            <div class="page-actions">
-
-                <a
-                    href="{{ url_for('responsavel.dashboard_responsavel') }}"
-                    class="button button-ghost"
-                >
-                    ← Voltar
-                </a>
-
-            </div>
 
         </header>
 
@@ -180,7 +181,7 @@
                                 <tr>
 
                                     <th>
-                                        Funcionário
+                                        Estagiário
                                     </th>
 
                                     <th>
@@ -452,7 +453,7 @@
                             Nenhuma justificativa pendente ou registrada.
                         </strong>
 
-                        Os funcionários vinculados ainda
+                        Os estagiários vinculados ainda
                         não enviaram justificativas.
 
                     </div>

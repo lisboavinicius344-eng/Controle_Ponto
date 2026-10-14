@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rotas de vinculos responsavel<->funcionario."""
+"""Rotas de vinculos responsavel<->estagiario."""
 
 
 from flask import Blueprint
@@ -76,7 +76,7 @@ def criar_vinculo_admin():
     ):
 
         flash(
-            "Selecione um responsável e um funcionário.",
+            "Selecione um responsável e um estagiário.",
             "danger"
         )
 

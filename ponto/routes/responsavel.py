@@ -109,7 +109,7 @@ def registros_funcionario(
     if not dados:
 
         flash(
-            "Funcionário não encontrado ou não está vinculado a você.",
+            "Estagiário não encontrado ou não está vinculado a você.",
             "danger"
         )
 

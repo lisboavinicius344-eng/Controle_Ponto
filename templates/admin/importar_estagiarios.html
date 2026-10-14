@@ -11,7 +11,7 @@
     >
 
     <title>
-        Importar funcionários | Ponto Miro
+        Importar estagiários | Ponto Miro
     </title>
 
     <link
@@ -237,6 +237,17 @@
 
     <main class="container">
 
+        <div class="back-row">
+
+            <a
+                href="{{ url_for('admin_usuarios.usuarios_admin') }}"
+                class="button button-volver"
+            >
+                ← Voltar
+            </a>
+
+        </div>
+
         <header class="page-header">
 
             <div class="page-header-copy">
@@ -246,26 +257,16 @@
                 </span>
 
                 <h1>
-                    Importar funcionários
+                    Importar estagiários
                 </h1>
 
                 <p>
-                    Cadastre vários funcionários de uma vez por meio de um arquivo CSV.
+                    Cadastre vários estagiários de uma vez por meio de um arquivo CSV.
                 </p>
 
             </div>
 
 
-            <div class="page-actions">
-
-                <a
-                    href="{{ url_for('admin_usuarios.usuarios_admin') }}"
-                    class="button button-ghost"
-                >
-                    ← Voltar
-                </a>
-
-            </div>
 
         </header>
 
@@ -293,7 +294,7 @@
                         </span>
 
                         <span class="badge badge-green">
-                            {{ resultado.quantidade }} funcionário(s)
+                            {{ resultado.quantidade }} estagiário(s)
                         </span>
                     </div>
 
@@ -318,7 +319,7 @@
 
                             <thead>
                                 <tr>
-                                    <th>Funcionário</th>
+                                    <th>Estagiário</th>
                                     <th>E-mail</th>
                                     <th>Senha temporária</th>
                                 </tr>
@@ -385,12 +386,12 @@
 
                     <p class="section-description">
                         O sistema vai validar o arquivo e mostrar uma pré-visualização
-                        antes de qualquer funcionário ser criado.
+                        antes de qualquer estagiário ser criado.
                     </p>
 
                     <form
                         method="POST"
-                        action="{{ url_for('admin_importacao.importar_funcionarios_admin') }}"
+                        action="{{ url_for('admin_importacao.importar_estagiarios_admin') }}"
                         enctype="multipart/form-data"
                     >
                     
@@ -415,7 +416,7 @@
                             >
 
                             <p class="helper-text">
-                                UTF-8, separado por ponto e vírgula (;), até 500 funcionários.
+                                UTF-8, separado por ponto e vírgula (;), até 500 estagiários.
                             </p>
 
                         </div>
@@ -431,7 +432,7 @@
                         <div class="action-row">
 
                             <a
-                                href="{{ url_for('admin_importacao.modelo_importacao_funcionarios') }}"
+                                href="{{ url_for('admin_importacao.modelo_importacao_estagiarios') }}"
                                 class="button button-ghost"
                             >
                                 Baixar modelo CSV
@@ -474,7 +475,7 @@
 
                     <p class="section-description">
                         Nenhum usuário será criado até que você confirme a importação.
-                        Funcionários importados não recebem jornada automaticamente.
+                        Estagiários importados não recebem jornada automaticamente.
                     </p>
 
                     <div class="summary-grid">
@@ -592,7 +593,7 @@
 
                         <form
                             method="POST"
-                            action="{{ url_for('admin_importacao.cancelar_importacao_funcionarios') }}"
+                            action="{{ url_for('admin_importacao.cancelar_importacao_estagiarios') }}"
                         >
 
                         <input
@@ -612,7 +613,7 @@
                         {% if invalidas == 0 and validas > 0 %}
                             <form
                                 method="POST"
-                                action="{{ url_for('admin_importacao.confirmar_importacao_funcionarios') }}"
+                                action="{{ url_for('admin_importacao.confirmar_importacao_estagiarios') }}"
                             >
 
                             <input
@@ -624,7 +625,7 @@
                                 <button
                                     type="submit"
                                     class="button button-primary"
-                                    onclick="return confirm('Confirma a importação dos funcionários válidos?');"
+                                    onclick="return confirm('Confirma a importação dos estagiários válidos?');"
                                 >
                                     Confirmar importação →
                                 </button>
@@ -641,7 +642,7 @@
 
 
         <p class="footer-note">
-            Ponto Miro • Importação de funcionários
+            Ponto Miro • Importação de estagiários
         </p>
 
     </main>

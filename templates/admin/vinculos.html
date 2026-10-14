@@ -91,6 +91,17 @@
     <main class="container">
 
 
+        <div class="back-row">
+
+            <a
+                href="{{ url_for('admin_usuarios.dashboard_admin') }}"
+                class="button button-volver"
+            >
+                ← Voltar
+            </a>
+
+        </div>
+
         <header class="page-header">
 
             <div class="page-header-copy">
@@ -104,22 +115,12 @@
                 </h1>
 
                 <p>
-                    Defina quais funcionários pertencem a cada responsável.
+                    Defina quais estagiários pertencem a cada responsável.
                 </p>
 
             </div>
 
 
-            <div class="page-actions">
-
-                <a
-                    href="{{ url_for('admin_usuarios.dashboard_admin') }}"
-                    class="button button-ghost"
-                >
-                    ← Voltar
-                </a>
-
-            </div>
 
         </header>
 
@@ -166,7 +167,7 @@
 
 
                 <h2 class="card-title">
-                    Vincular funcionário a responsável
+                    Vincular estagiário a responsável
                 </h2>
 
 
@@ -226,7 +227,7 @@
                         <div class="form-group">
 
                             <label for="funcionario_id">
-                                Funcionário
+                                Estagiário
                             </label>
 
                             <select
@@ -240,7 +241,7 @@
                                     selected
                                     disabled
                                 >
-                                    Selecione o funcionário
+                                    Selecione o estagiário
                                 </option>
 
 
@@ -328,7 +329,7 @@
                                     </th>
 
                                     <th>
-                                        Funcionário
+                                        Estagiário
                                     </th>
 
                                     <th>
@@ -435,7 +436,7 @@
                             Nenhum vínculo cadastrado.
                         </strong>
 
-                        Crie uma associação entre responsável e funcionário.
+                        Crie uma associação entre responsável e estagiário.
 
                     </div>
 

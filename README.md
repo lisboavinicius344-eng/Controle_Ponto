@@ -1,7 +1,7 @@
 # Ponto Miro — Controle de Ponto
 
 Sistema de controle de jornadas, registros de ponto, justificativas e
-relatórios, com perfis de **funcionário**, **responsável**, **admin** e
+relatórios, com perfis de **estagiário**, **responsável**, **admin** e
 um usuário **master** definido no ambiente.
 
 ## Estrutura do projeto
@@ -28,7 +28,7 @@ ponto/                      aplicacao Flask (application factory)
 │   └── relatorios.py       relatorio consolidado do funcionario
 └── routes/                 rotas (blueprints)
     ├── auth.py             login, logout, recuperacao de senha
-    ├── funcionario.py      painel do funcionario
+    ├── estagiario.py      painel do estagiario
     ├── responsavel.py      painel do responsavel
     ├── admin_*.py          painel administrativo
     └── erros.py            handlers de erro (403/404)
@@ -74,7 +74,7 @@ python run.py              # http://localhost:5000
 
 O master **não fica no banco**: ele autentica apenas com as credenciais
 `MASTER_EMAIL` / `MASTER_SENHA` do `.env` e entra com permissão de
-administrador. É ele quem cria os novos usuários (funcionário,
+administrador. É ele quem cria os novos usuários (estagiário,
 responsável e admin) pelo painel em *Usuários*.
 
 ## Banco de dados (PostgreSQL)

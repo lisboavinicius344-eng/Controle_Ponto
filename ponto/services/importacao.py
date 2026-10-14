@@ -107,7 +107,7 @@ def ler_csv_funcionarios(arquivo):
         if len(linhas) >= IMPORTACAO_CSV_MAX_LINHAS:
             raise ValueError(
                 "O CSV pode conter no máximo "
-                f"{IMPORTACAO_CSV_MAX_LINHAS} funcionários."
+                f"{IMPORTACAO_CSV_MAX_LINHAS} estagiários."
             )
 
         linhas.append({
@@ -125,7 +125,7 @@ def ler_csv_funcionarios(arquivo):
 
     if not linhas:
         raise ValueError(
-            "O CSV não possui funcionários para importar."
+            "O CSV não possui estagiários para importar."
         )
 
     return linhas
@@ -603,7 +603,7 @@ def importar_funcionarios_banco(linhas):
                     "cargo": usuario["cargo"],
                     "ativo": 1
                 },
-                "Funcionário importado por arquivo CSV."
+                "Estagiário importado por arquivo CSV."
             )
 
         return (
@@ -619,7 +619,7 @@ def importar_funcionarios_banco(linhas):
             conexao.rollback()
 
         print(
-            "Erro na importação de funcionários: "
+            "Erro na importação de estagiários: "
             f"{erro}"
         )
 
@@ -628,7 +628,7 @@ def importar_funcionarios_banco(linhas):
             [],
             0,
             "Não foi possível concluir a importação. "
-            "Nenhum funcionário foi alterado."
+            "Nenhum estagiário foi alterado."
         )
 
     finally:

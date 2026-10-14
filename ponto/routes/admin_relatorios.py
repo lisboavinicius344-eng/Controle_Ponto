@@ -24,7 +24,7 @@ def relatorios_admin():
 
     filtro_funcionario = (
         request.args.get(
-            "funcionario_id",
+            "estagiario_id",
             ""
         ).strip()
     )

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rotas do perfil funcionario."""
+"""Rotas do perfil estagiario."""
 
 
 from flask import Blueprint
@@ -14,17 +14,17 @@ from ponto.services.jornadas import obter_jornada_atual, obter_jornada_completa
 from ponto.services.justificativas import obter_justificativas_usuario
 from ponto.services.registros import obter_registros_hoje
 
-bp = Blueprint("funcionario", __name__)
+bp = Blueprint("estagiario", __name__)
 
 @bp.route(
-    "/funcionario"
+    "/estagiario"
 )
 @login_required
 @role_required("funcionario")
-def dashboard_funcionario():
+def dashboard_estagiario():
 
     return render_template(
-        "funcionario/dashboard.html",
+        "estagiario/dashboard.html",
 
         nome=session[
             "usuario_nome"
@@ -60,7 +60,7 @@ def ponto():
         )
 
         return redirect(
-            url_for("funcionario.dashboard_funcionario")
+            url_for("estagiario.dashboard_estagiario")
         )
 
     registros = (
@@ -140,7 +140,7 @@ def ponto():
         )
 
     return render_template(
-        "funcionario/ponto.html",
+        "estagiario/ponto.html",
 
         nome=session[
             "usuario_nome"
@@ -212,7 +212,7 @@ def registrar_ponto(
         )
 
         return redirect(
-            url_for("funcionario.ponto")
+            url_for("estagiario.ponto")
         )
 
     jornada = (
@@ -230,7 +230,7 @@ def registrar_ponto(
         )
 
         return redirect(
-            url_for("funcionario.ponto"
+            url_for("estagiario.ponto"
             )
         )
     if tipo is None:
@@ -255,7 +255,7 @@ def registrar_ponto(
         )
 
         return redirect(
-            url_for("funcionario.ponto")
+            url_for("estagiario.ponto")
         )
 
     registros = (
@@ -286,7 +286,7 @@ def registrar_ponto(
         )
 
         return redirect(
-            url_for("funcionario.ponto")
+            url_for("estagiario.ponto")
         )
 
     tipo_esperado = (
@@ -306,7 +306,7 @@ def registrar_ponto(
         )
 
         return redirect(
-            url_for("funcionario.ponto")
+            url_for("estagiario.ponto")
         )
 
     conexao = None
@@ -408,7 +408,7 @@ def registrar_ponto(
         )
 
     return redirect(
-        url_for("funcionario.ponto")
+        url_for("estagiario.ponto")
     )
 
 
@@ -437,7 +437,7 @@ def minha_jornada():
     )
 
     return render_template(
-        "funcionario/jornada.html",
+        "estagiario/jornada.html",
 
         nome=session[
             "usuario_nome"
@@ -467,7 +467,7 @@ def justificativas():
     )
 
     return render_template(
-        "funcionario/justificativas.html",
+        "estagiario/justificativas.html",
 
         nome=session[
             "usuario_nome"
@@ -532,7 +532,7 @@ def enviar_justificativa():
         )
 
         return redirect(
-            url_for("funcionario.justificativas"
+            url_for("estagiario.justificativas"
             )
         )
 
@@ -553,7 +553,7 @@ def enviar_justificativa():
         )
 
         return redirect(
-            url_for("funcionario.justificativas"
+            url_for("estagiario.justificativas"
             )
         )
 
@@ -568,7 +568,7 @@ def enviar_justificativa():
         )
 
         return redirect(
-            url_for("funcionario.justificativas"
+            url_for("estagiario.justificativas"
             )
         )
 
@@ -580,7 +580,7 @@ def enviar_justificativa():
         )
 
         return redirect(
-            url_for("funcionario.justificativas"
+            url_for("estagiario.justificativas"
             )
         )
 
@@ -592,7 +592,7 @@ def enviar_justificativa():
         )
 
         return redirect(
-            url_for("funcionario.justificativas"
+            url_for("estagiario.justificativas"
             )
         )
 
@@ -690,6 +690,6 @@ def enviar_justificativa():
         )
 
     return redirect(
-        url_for("funcionario.justificativas"
+        url_for("estagiario.justificativas"
         )
     )

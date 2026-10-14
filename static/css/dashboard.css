@@ -403,27 +403,13 @@ a {
 }
 
 
-.page-actions .button-volver {
+.back-row {
 
-    margin-right: auto;
+    display: flex;
 
-    color: var(--pm-yellow);
+    align-items: center;
 
-    background:
-        rgba(255,216,0,.06);
-
-    border-color:
-        rgba(255,216,0,.30);
-}
-
-
-.page-actions .button-volver:hover {
-
-    background:
-        rgba(255,216,0,.12);
-
-    border-color:
-        rgba(255,216,0,.55);
+    margin-bottom: 16px;
 }
 
 
@@ -532,6 +518,28 @@ a {
 
     background:
         rgba(255,255,255,.07);
+}
+
+
+.button-volver {
+
+    color: var(--pm-yellow);
+
+    background:
+        rgba(255,216,0,.06);
+
+    border-color:
+        rgba(255,216,0,.30);
+}
+
+
+.button-volver:hover {
+
+    background:
+        rgba(255,216,0,.14);
+
+    border-color:
+        rgba(255,216,0,.55);
 }
 
 

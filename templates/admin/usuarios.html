@@ -91,6 +91,17 @@
     <main class="container">
 
 
+        <div class="back-row">
+
+            <a
+                href="{{ url_for('admin_usuarios.dashboard_admin') }}"
+                class="button button-volver"
+            >
+                ← Voltar
+            </a>
+
+        </div>
+
         <header class="page-header">
 
             <div class="page-header-copy">
@@ -113,19 +124,11 @@
             <div class="page-actions">
 
                 <a
-                    href="{{ url_for('admin_importacao.importar_funcionarios_admin') }}"
+                    href="{{ url_for('admin_importacao.importar_estagiarios_admin') }}"
                     class="button button-primary"
                 >
-                    Importar funcionários →
+                    Importar estagiários →
                 </a>
-
-                <a
-                    href="{{ url_for('admin_usuarios.dashboard_admin') }}"
-                    class="button button-ghost"
-                >
-                    ← Voltar
-                </a>
-
             </div>
 
         </header>
@@ -263,7 +266,7 @@
                                 </option>
 
                                 <option value="funcionario">
-                                    Funcionário
+                                    Estagiário
                                 </option>
 
                                 <option value="responsavel">
@@ -388,7 +391,7 @@
                                         <td>
 
                                             {% if usuario.tipo == "funcionario" %}
-                                                Funcionário
+                                                Estagiário
 
                                             {% elif usuario.tipo == "responsavel" %}
                                                 Responsável

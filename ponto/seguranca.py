@@ -375,7 +375,7 @@ def role_required(*roles):
                 if tipo == "funcionario":
 
                     return redirect(
-                        url_for("funcionario.dashboard_funcionario"
+                        url_for("estagiario.dashboard_estagiario"
                         )
                     )
 

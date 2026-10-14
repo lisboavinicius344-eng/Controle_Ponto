@@ -46,7 +46,7 @@ def obter_funcionarios_responsavel(
     except Exception as erro:
 
         print(
-            "Erro ao buscar funcionários "
+            "Erro ao buscar estagiários "
             "do responsável: "
             f"{erro}"
         )
@@ -144,7 +144,7 @@ def obter_funcionarios_admin():
     except Exception as erro:
 
         print(
-            f"Erro ao buscar funcionários: {erro}"
+            f"Erro ao buscar estagiários: {erro}"
         )
 
         return []

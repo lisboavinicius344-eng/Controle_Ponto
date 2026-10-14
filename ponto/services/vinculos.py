@@ -151,7 +151,7 @@ def criar_vinculo_banco(
 
             return (
                 False,
-                "Funcionário não encontrado."
+                "Estagiário não encontrado."
             )
 
         if funcionario[
@@ -160,7 +160,7 @@ def criar_vinculo_banco(
 
             return (
                 False,
-                "O usuário selecionado não é um funcionário."
+                "O usuário selecionado não é um estagiário."
             )
 
         if not funcionario[
@@ -169,7 +169,7 @@ def criar_vinculo_banco(
 
             return (
                 False,
-                "O funcionário está desativado."
+                "O estagiário está desativado."
             )
 
         cursor.execute(
@@ -237,7 +237,7 @@ def criar_vinculo_banco(
                 "funcionario_id":
                     funcionario_id
             },
-            "Novo vínculo entre responsável e funcionário criado."
+            "Novo vínculo entre responsável e estagiário criado."
         )
 
         return (
@@ -342,7 +342,7 @@ def remover_vinculo_banco(
                     ]
             },
             None,
-            "Vínculo entre responsável e funcionário removido."
+            "Vínculo entre responsável e estagiário removido."
         )
 
         return (
@@ -522,21 +522,21 @@ def criar_vinculo_jornada_banco(
 
             return (
                 False,
-                "Funcionário não encontrado."
+                "Estagiário não encontrado."
             )
 
         if funcionario["tipo"] != "funcionario":
 
             return (
                 False,
-                "O usuário selecionado não é um funcionário."
+                "O usuário selecionado não é um estagiário."
             )
 
         if not funcionario["ativo"]:
 
             return (
                 False,
-                "O funcionário está desativado."
+                "O estagiário está desativado."
             )
 
         cursor.execute(
@@ -607,7 +607,7 @@ def criar_vinculo_jornada_banco(
                 False,
                 (
                     "Já existe uma jornada vinculada ao "
-                    "funcionário no período informado."
+                    "estagiário no período informado."
                 )
             )
 
@@ -692,7 +692,7 @@ def criar_vinculo_jornada_banco(
             },
             (
                 "Vínculo de jornada criado "
-                f"para o funcionário '{funcionario['nome']}'."
+                f"para o estagiário '{funcionario['nome']}'."
             )
         )
 
@@ -863,7 +863,7 @@ def encerrar_vinculo_jornada_banco(
             },
             (
                 "Vínculo de jornada encerrado "
-                f"para o funcionário "
+                f"para o estagiário "
                 f"'{vinculo['funcionario_nome']}'."
             )
         )
@@ -961,21 +961,21 @@ def trocar_vinculo_jornada_banco(
 
             return (
                 False,
-                "Funcionário não encontrado."
+                "Estagiário não encontrado."
             )
 
         if funcionario["tipo"] != "funcionario":
 
             return (
                 False,
-                "O usuário selecionado não é um funcionário."
+                "O usuário selecionado não é um estagiário."
             )
 
         if not funcionario["ativo"]:
 
             return (
                 False,
-                "O funcionário está desativado."
+                "O estagiário está desativado."
             )
 
         # ====================================================
@@ -1058,7 +1058,7 @@ def trocar_vinculo_jornada_banco(
 
             return (
                 False,
-                "O funcionário não possui uma jornada vigente."
+                "O estagiário não possui uma jornada vigente."
             )
 
         if (
@@ -1232,7 +1232,7 @@ def trocar_vinculo_jornada_banco(
                     None
             },
             (
-                "Jornada do funcionário "
+                "Jornada do estagiário "
                 f"'{funcionario['nome']}' alterada "
                 f"de '{jornada_atual['jornada_nome']}' "
                 f"para '{nova_jornada['nome']}'."

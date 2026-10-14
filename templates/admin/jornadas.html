@@ -473,7 +473,7 @@
 
             display: flex;
 
-            justify-content: flex-end;
+            justify-content: space-between;
         }
 
         .save-button {
@@ -988,6 +988,45 @@
 .btn-secondary:hover {
     background: rgba(0, 240, 229, 0.08);
 }
+
+        .back-button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 10px 17px;
+
+            border: 1px solid #FFD800;
+
+            border-radius: 8px;
+
+            color: #FFD800;
+
+            background: rgba(255, 216, 0, 0.06);
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: 0.2s ease;
+
+            margin-bottom: 16px;
+
+        }
+
+        .back-button:hover {
+
+            background: #FFD800;
+
+            color: #000000;
+
+        }
+
     </style>
 
 </head>
@@ -1002,6 +1041,13 @@
              CABEÇALHO
         ================================================== -->
 
+        <a
+            href="{{ url_for('admin_usuarios.dashboard_admin') }}"
+            class="back-button"
+        >
+            ← Voltar
+        </a>
+
         <header class="header">
 
             <div>
@@ -1011,7 +1057,7 @@
                 </h1>
 
                 <p>
-                    Configure as jornadas e os horários dos funcionários.
+                    Configure as jornadas e os horários dos estagiários.
                 </p>
 
             </div>
@@ -1023,7 +1069,7 @@
                     href="{{ url_for('admin_vinculos_jornada.vinculos_jornada_admin') }}"
                     class="header-button button-primary"
                 >
-                    Vincular funcionário
+                    Vincular estagiário
                 </a>
 
             </div>
@@ -1496,9 +1542,9 @@
                     <div class="form-footer">
                        <a
                         href="{{ url_for('admin_usuarios.dashboard_admin') }}"
-                        class="btn-secondary"
+                        class="back-button"
                         >
-                            Voltar
+                            ← Voltar
                         </a>
                         <button
                             type="submit"
