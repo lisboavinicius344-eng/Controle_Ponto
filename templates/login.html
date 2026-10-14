@@ -202,7 +202,7 @@
 
                 <form
                     method="POST"
-                    action="{{ url_for('login') }}"
+                    action="{{ url_for('auth.login') }}"
                     class="login-form"
                 >
 
@@ -246,7 +246,7 @@
                             </label>
 
                             <a
-                                href="{{ url_for('recuperar_senha') }}"
+                                href="{{ url_for('auth.recuperar_senha') }}"
                                 class="text-link"
                             >
 

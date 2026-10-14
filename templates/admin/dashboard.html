@@ -30,7 +30,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('dashboard_admin') }}"
+            href="{{ url_for('admin_usuarios.dashboard_admin') }}"
             class="brand"
         >
 
@@ -75,7 +75,7 @@
 
             <form
     method="POST"
-    action="{{ url_for('logout') }}"
+    action="{{ url_for('auth.logout') }}"
 >
     <input
         type="hidden"
@@ -203,7 +203,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('usuarios_admin') }}"
+                            href="{{ url_for('admin_usuarios.usuarios_admin') }}"
                             class="card-button primary"
                         >
                             Gerenciar usuários →
@@ -239,7 +239,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('jornadas_admin') }}"
+                            href="{{ url_for('admin_jornadas.jornadas_admin') }}"
                             class="card-button button-yellow"
                         >
                             Gerenciar jornadas →
@@ -272,7 +272,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('vinculos_admin') }}"
+                            href="{{ url_for('admin_vinculos.vinculos_admin') }}"
                             class="card-button primary"
                         >
                             Gerenciar vínculos →
@@ -308,7 +308,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('auditoria_admin') }}"
+                            href="{{ url_for('admin_auditoria.auditoria_admin') }}"
                             class="card-button button-yellow"
                         >
                             Consultar auditoria →
@@ -341,7 +341,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('relatorios_admin') }}"
+                            href="{{ url_for('admin_relatorios.relatorios_admin') }}"
                             class="card-button primary"
                         >
                             Abrir relatórios →

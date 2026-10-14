@@ -30,7 +30,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('dashboard_funcionario') }}"
+            href="{{ url_for('funcionario.dashboard_funcionario') }}"
             class="brand"
         >
 
@@ -74,7 +74,7 @@
 
            <form
     method="POST"
-    action="{{ url_for('logout') }}"
+    action="{{ url_for('auth.logout') }}"
 >
     <input
         type="hidden"
@@ -120,7 +120,7 @@
             <div class="page-actions">
 
                 <a
-                    href="{{ url_for('dashboard_funcionario') }}"
+                    href="{{ url_for('funcionario.dashboard_funcionario') }}"
                     class="button button-ghost"
                 >
                     ← Voltar
@@ -187,7 +187,7 @@
 
                 <form
                     method="POST"
-                    action="{{ url_for('enviar_justificativa') }}"
+                    action="{{ url_for('funcionario.enviar_justificativa') }}"
                     style="margin-top:22px"
                 >
 

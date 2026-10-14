@@ -8,7 +8,7 @@
     "theme_color": "#05070A",
     "icons": [
         {
-            "src": "/static/assets/brand/favicon-16x16.",
+            "src": "/static/assets/brand/favicon-16x16.png",
             "sizes": "16x16",
             "type": "image/png"
         },

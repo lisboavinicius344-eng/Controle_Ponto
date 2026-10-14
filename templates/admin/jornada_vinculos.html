@@ -792,7 +792,7 @@
 
 
             <a
-                href="{{ url_for('jornadas_admin') }}"
+                href="{{ url_for('admin_jornadas.jornadas_admin') }}"
                 class="back-button"
             >
                 Voltar
@@ -843,7 +843,7 @@
 
                 <form
                     method="POST"
-                    action="{{ url_for('criar_vinculo_jornada_admin') }}"
+                    action="{{ url_for('admin_vinculos_jornada.criar_vinculo_jornada_admin') }}"
                 >
                 <input
                     type="hidden"
@@ -1144,8 +1144,7 @@
 
                                         <form
                                             method="POST"
-                                            action="{{ url_for(
-                                                'encerrar_vinculo_jornada_admin',
+                                            action="{{ url_for('admin_vinculos_jornada.encerrar_vinculo_jornada_admin',
                                                 vinculo_id=vinculo.id
                                             ) }}"
                                             class="action-form"
@@ -1188,8 +1187,7 @@
 
                                         <form
                                             method="POST"
-                                            action="{{ url_for(
-                                                'trocar_vinculo_jornada_admin',
+                                            action="{{ url_for('admin_vinculos_jornada.trocar_vinculo_jornada_admin',
                                                 vinculo_id=vinculo.id
                                             ) }}"
                                             class="action-form"

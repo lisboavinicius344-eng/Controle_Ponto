@@ -30,7 +30,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('dashboard_admin') }}"
+            href="{{ url_for('admin_usuarios.dashboard_admin') }}"
             class="brand"
         >
 
@@ -67,7 +67,7 @@
 
             <form
     method="POST"
-    action="{{ url_for('logout') }}"
+    action="{{ url_for('auth.logout') }}"
 >
     <input
         type="hidden"
@@ -113,14 +113,14 @@
             <div class="page-actions">
 
                 <a
-                    href="{{ url_for('importar_funcionarios_admin') }}"
+                    href="{{ url_for('admin_importacao.importar_funcionarios_admin') }}"
                     class="button button-primary"
                 >
                     Importar funcionários →
                 </a>
 
                 <a
-                    href="{{ url_for('dashboard_admin') }}"
+                    href="{{ url_for('admin_usuarios.dashboard_admin') }}"
                     class="button button-ghost"
                 >
                     ← Voltar
@@ -178,7 +178,7 @@
 
                 <form
                     method="POST"
-                    action="{{ url_for('criar_usuario') }}"
+                    action="{{ url_for('admin_usuarios.criar_usuario') }}"
                     style="margin-top:20px"
                 >
 
@@ -431,8 +431,7 @@
 
                                                 <form
                                                     method="POST"
-                                                    action="{{ url_for(
-                                                        'alternar_usuario',
+                                                    action="{{ url_for('admin_usuarios.alternar_usuario',
                                                         usuario_id=usuario.id
                                                     ) }}"
                                                     {% if usuario.ativo %}

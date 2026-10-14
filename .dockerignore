@@ -1,0 +1,42 @@
+# ============================================================
+# O que NAO vai para dentro da imagem.
+# ============================================================
+
+# segredos — as variaveis vem do EasyPanel / --env-file
+.env
+**/.env
+*.env.local
+**/*.env.local
+
+# git e metadados
+.git
+**/.git
+.gitignore
+.freebuff
+Controle_ponto.code-workspace
+
+# runtime python local (o container tem o seu proprio)
+.python/
+**/.python/
+__pycache__/
+**/__pycache__/
+*.pyc
+**/*.pyc
+*.pyo
+**/*.pyo
+
+# artefatos de execucao
+instance/
+*.log
+**/*.log
+
+# arquivos do desenvolvedor
+Zip-verdaddeiro/
+*.zip
+**/*.zip
+.vscode/
+.idea/
+.DS_Store
+
+# orquestracao local (nao precisa dentro da imagem)
+docker-compose.yml

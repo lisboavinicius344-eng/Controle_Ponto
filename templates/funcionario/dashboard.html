@@ -30,7 +30,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('dashboard_funcionario') }}"
+            href="{{ url_for('funcionario.dashboard_funcionario') }}"
             class="brand"
         >
 
@@ -75,7 +75,7 @@
 
             <form
     method="POST"
-    action="{{ url_for('logout') }}"
+    action="{{ url_for('auth.logout') }}"
 >
     <input
         type="hidden"
@@ -145,7 +145,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('ponto') }}"
+                            href="{{ url_for('funcionario.ponto') }}"
                             class="card-button primary"
                         >
                             Registrar ponto →
@@ -182,7 +182,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('minha_jornada') }}"
+                            href="{{ url_for('funcionario.minha_jornada') }}"
                             class="card-button button-yellow"
                         >
                             Ver jornada →
@@ -216,7 +216,7 @@
                     <div class="card-action">
 
                         <a
-                            href="{{ url_for('justificativas') }}"
+                            href="{{ url_for('funcionario.justificativas') }}"
                             class="card-button primary"
                         >
                             Minhas justificativas →

@@ -1020,7 +1020,7 @@
             <div class="header-actions">
 
                 <a
-                    href="{{ url_for('vinculos_jornada_admin') }}"
+                    href="{{ url_for('admin_vinculos_jornada.vinculos_jornada_admin') }}"
                     class="header-button button-primary"
                 >
                     Vincular funcionário
@@ -1073,7 +1073,7 @@
 
                 <form
                     method="POST"
-                    action="{{ url_for('criar_jornada_admin') }}"
+                    action="{{ url_for('admin_jornadas.criar_jornada_admin') }}"
                     class="journey-form"
                 >
 
@@ -1495,7 +1495,7 @@
 
                     <div class="form-footer">
                        <a
-                        href="{{ url_for('dashboard_admin') }}"
+                        href="{{ url_for('admin_usuarios.dashboard_admin') }}"
                         class="btn-secondary"
                         >
                             Voltar
@@ -1605,7 +1605,7 @@
 
 
                                     <a
-                                        href="{{ url_for('vinculos_jornada_admin') }}"
+                                        href="{{ url_for('admin_vinculos_jornada.vinculos_jornada_admin') }}"
                                         class="action-button link-button"
                                     >
                                         Vincular
@@ -1614,8 +1614,7 @@
 
                                     <form
                                         method="POST"
-                                        action="{{ url_for(
-                                            'alternar_jornada',
+                                        action="{{ url_for('admin_jornadas.alternar_jornada',
                                             jornada_id=jornada.id
                                         ) }}"
                                         {% if jornada.ativo %}
@@ -1670,8 +1669,7 @@
 
                                 <form
                                     method="POST"
-                                    action="{{ url_for(
-                                        'duplicar_jornada_admin',
+                                    action="{{ url_for('admin_jornadas.duplicar_jornada_admin',
                                         jornada_id=jornada.id
                                     ) }}"
                                     class="duplicate-form"

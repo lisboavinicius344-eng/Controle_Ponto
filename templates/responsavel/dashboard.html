@@ -30,7 +30,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('dashboard_responsavel') }}"
+            href="{{ url_for('responsavel.dashboard_responsavel') }}"
             class="brand"
         >
 
@@ -74,7 +74,7 @@
 
 
             <a
-                href="{{ url_for('logout') }}"
+                href="{{ url_for('auth.logout') }}"
                 class="button button-danger"
             >
                 Sair
@@ -111,7 +111,7 @@
             <div class="page-actions">
 
                 <a
-                    href="{{ url_for('justificativas_responsavel') }}"
+                    href="{{ url_for('responsavel.justificativas_responsavel') }}"
                     class="button button-yellow"
                 >
                     Justificativas
@@ -294,8 +294,7 @@
                                         <td>
 
                                             <a
-                                                href="{{ url_for(
-                                                    'registros_funcionario',
+                                                href="{{ url_for('responsavel.registros_funcionario',
                                                     funcionario_id=funcionario.id
                                                 ) }}"
                                                 class="action-button button-ghost"

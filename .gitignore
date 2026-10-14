@@ -1,0 +1,22 @@
+# variaveis de ambiente (credenciais)
+.env
+
+# cache python
+__pycache__/
+*.pyc
+*.pyo
+
+# ambiente python local
+.python/
+
+# artefatos de execucao
+instance/importacoes_funcionarios/
+*.log
+
+# editores / sistema
+.vscode/
+.idea/
+.DS_Store
+
+# metadata do Freebuff
+.freebuff/

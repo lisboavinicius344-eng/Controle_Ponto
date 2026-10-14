@@ -30,7 +30,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('dashboard_funcionario') }}"
+            href="{{ url_for('funcionario.dashboard_funcionario') }}"
             class="brand"
         >
 
@@ -79,7 +79,7 @@
 
             <form
                 method="POST"
-                action="{{ url_for('logout') }}"
+                action="{{ url_for('auth.logout') }}"
             >
 
                 <input
@@ -128,7 +128,7 @@
             <div class="page-actions">
 
                 <a
-                    href="{{ url_for('dashboard_funcionario') }}"
+                    href="{{ url_for('funcionario.dashboard_funcionario') }}"
                     class="button button-ghost"
                 >
                     ← Voltar
@@ -300,7 +300,7 @@
 
                             <form
                                 method="POST"
-                                action="{{ url_for('registrar_ponto') }}"
+                                action="{{ url_for('funcionario.registrar_ponto') }}"
                                 style="margin-top:24px"
                             >
 

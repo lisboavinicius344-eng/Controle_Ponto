@@ -1,0 +1,71 @@
+# ============================================================
+# Teste local: sobe a aplicacao + um PostgreSQL descartavel.
+#
+#   docker compose up --build      -> http://localhost:8000
+#   docker compose down            -> para tudo
+#   docker compose down -v         -> apaga tambem os dados do banco
+#
+# Nao e o arquivo usado no EasyPanel (la o build e pelo Dockerfile).
+# ============================================================
+
+services:
+
+  db:
+
+    image: postgres:16-alpine
+
+    environment:
+
+      POSTGRES_USER: ponto
+      POSTGRES_PASSWORD: ponto
+      POSTGRES_DB: ponto_miro
+
+    volumes:
+
+      - dados_ponto:/var/lib/postgresql/data
+
+    healthcheck:
+
+      test: ["CMD-SHELL", "pg_isready -U ponto -d ponto_miro"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+    ports:
+
+      - "5432:5432"
+
+  app:
+
+    build: .
+
+    depends_on:
+
+      db:
+
+        condition: service_healthy
+
+    environment:
+
+      DATABASE_URL: postgres://ponto:ponto@db:5432/ponto_miro
+      SECRET_KEY: chave-apenas-para-teste-local
+      MASTER_EMAIL: master@local.test
+      MASTER_SENHA: master-local
+      SESSION_COOKIE_SECURE: "0"
+      TRUST_PROXY: "0"
+      PORT: "8000"
+      INIT_DB: "1"
+
+    ports:
+
+      - "8000:8000"
+
+    volumes:
+
+      - arquivos_instance:/app/instance
+
+volumes:
+
+  arquivos_instance:
+
+  dados_ponto:

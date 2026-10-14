@@ -177,7 +177,7 @@
     <header class="topbar">
 
         <a
-            href="{{ url_for('dashboard_admin') }}"
+            href="{{ url_for('admin_usuarios.dashboard_admin') }}"
             class="brand"
         >
 
@@ -214,7 +214,7 @@
 
             <form
     method="POST"
-    action="{{ url_for('logout') }}"
+    action="{{ url_for('auth.logout') }}"
 >
     <input
         type="hidden"
@@ -259,7 +259,7 @@
             <div class="page-actions">
 
                 <a
-                    href="{{ url_for('usuarios_admin') }}"
+                    href="{{ url_for('admin_usuarios.usuarios_admin') }}"
                     class="button button-ghost"
                 >
                     ← Voltar
@@ -352,7 +352,7 @@
 
                     <div class="action-row">
                         <a
-                            href="{{ url_for('usuarios_admin') }}"
+                            href="{{ url_for('admin_usuarios.usuarios_admin') }}"
                             class="button button-primary"
                         >
                             Ir para usuários
@@ -390,7 +390,7 @@
 
                     <form
                         method="POST"
-                        action="{{ url_for('importar_funcionarios_admin') }}"
+                        action="{{ url_for('admin_importacao.importar_funcionarios_admin') }}"
                         enctype="multipart/form-data"
                     >
                     
@@ -431,7 +431,7 @@
                         <div class="action-row">
 
                             <a
-                                href="{{ url_for('modelo_importacao_funcionarios') }}"
+                                href="{{ url_for('admin_importacao.modelo_importacao_funcionarios') }}"
                                 class="button button-ghost"
                             >
                                 Baixar modelo CSV
@@ -592,7 +592,7 @@
 
                         <form
                             method="POST"
-                            action="{{ url_for('cancelar_importacao_funcionarios') }}"
+                            action="{{ url_for('admin_importacao.cancelar_importacao_funcionarios') }}"
                         >
 
                         <input
@@ -612,7 +612,7 @@
                         {% if invalidas == 0 and validas > 0 %}
                             <form
                                 method="POST"
-                                action="{{ url_for('confirmar_importacao_funcionarios') }}"
+                                action="{{ url_for('admin_importacao.confirmar_importacao_funcionarios') }}"
                             >
 
                             <input

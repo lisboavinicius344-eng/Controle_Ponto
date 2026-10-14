@@ -326,7 +326,7 @@ h1 {
 
             <form
                 method="POST"
-                action="{{ url_for('recuperar_senha') }}"
+                action="{{ url_for('auth.recuperar_senha') }}"
             >
 
             <input
@@ -364,7 +364,7 @@ h1 {
 
 
             <a
-                href="{{ url_for('login') }}"
+                href="{{ url_for('auth.login') }}"
                 class="back-link"
             >
                 ← Voltar para o login

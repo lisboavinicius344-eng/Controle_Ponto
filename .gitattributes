@@ -1,0 +1,18 @@
+# ============================================================
+# Fim de linha dos arquivos usados pelo container.
+#
+# O Git no Windows (core.autocrlf=true) converteria o
+# entrypoint.sh para CRLF no checkout, e o /bin/sh do container
+# recusaria o arquivo ("bad interpreter"). Estes arquivos ficam
+# sempre em LF.
+# ============================================================
+
+*.sh text eol=lf
+
+Dockerfile text eol=lf
+
+.dockerignore text eol=lf
+
+.gitattributes text eol=lf
+
+*.yml text eol=lf
