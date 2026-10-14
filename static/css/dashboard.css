@@ -403,6 +403,30 @@ a {
 }
 
 
+.page-actions .button-volver {
+
+    margin-right: auto;
+
+    color: var(--pm-yellow);
+
+    background:
+        rgba(255,216,0,.06);
+
+    border-color:
+        rgba(255,216,0,.30);
+}
+
+
+.page-actions .button-volver:hover {
+
+    background:
+        rgba(255,216,0,.12);
+
+    border-color:
+        rgba(255,216,0,.55);
+}
+
+
 /* =========================================================
    BOTÕES
 ========================================================= */
