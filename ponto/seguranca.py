@@ -6,8 +6,10 @@ import hmac
 import secrets
 import time as time_module
 from flask import abort, flash, redirect, request, session, url_for
+from werkzeug.security import generate_password_hash, check_password_hash
 from ponto.config import MASTER_EMAIL, MASTER_NOME, MASTER_SENHA
 from ponto.db import fechar_recursos, get_connection
+from ponto.logging import logger as sistema_logger
 
 LOGIN_MAX_TENTATIVAS_IP = 10
 
@@ -218,11 +220,7 @@ def validar_sessao_usuario():
         return True
 
     except Exception as erro:
-
-        print(
-            f"Erro ao validar sessão: {erro}"
-        )
-
+        sistema_logger.error(f"Erro ao validar sessão: {erro}")
         return False
 
     finally:

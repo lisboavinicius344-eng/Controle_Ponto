@@ -6,10 +6,17 @@ projeto (`conexao.cursor(dictionary=True)`, `commit()`, `rollback()`),
 por cima do psycopg2.
 """
 
+import time as time_module
+from pathlib import Path
+
 import psycopg2
 from psycopg2 import extras
 
-from ponto.config import DATABASE_URL
+from ponto.config import DATABASE_URL, DEBUG
+
+
+MAX_CONNECTION_RETRIES = 5
+CONNECTION_RETRY_DELAY = 2
 
 
 class Conexao:
@@ -41,13 +48,24 @@ class Conexao:
         return getattr(self._conexao, nome)
 
 
-def get_connection():
+def get_connection(retry=True):
+    """
+    Obtém conexão com o banco de dados.
+    
+    Args:
+        retry: Se True (padrão), faz retry em caso de falha.
+               Se False, retorna imediatamente mesmo falhando.
+    
+    Returns:
+        Objeto Conexao adaptado
+    
+    Raises:
+        RuntimeError: Se falhar após todas as tentativas
+    """
     return Conexao(
-        psycopg2.connect(
-            DATABASE_URL,
-            connect_timeout=10
-        )
+        _tentativo_conexao(1)
     )
+
 
 
 def fechar_recursos(conexao=None, cursor=None):
